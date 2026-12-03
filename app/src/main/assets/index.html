@@ -169,7 +169,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 
 /* ---------- Making time (lessons): question + Think·Make·Improve + timer. Covers the slideshow; bottom bar stays. ---------- */
 :root{--think:#0A55E0;--make:#EE6400;--improve:#006E3A;--think-l:#8FB4FF;--make-l:#FFB37A;--improve-l:#6EE7A8}
-.make{position:absolute;top:0;right:0;bottom:9vh;left:0;z-index:5;background:var(--bg);display:flex;gap:3vw;padding:7vh 3.5vw 3vh}
+.make{position:absolute;top:0;right:0;bottom:9vh;left:0;z-index:5;background:var(--bg);display:flex;gap:3vw;padding:8vh 3.5vw 4vh}
 .mk-main{flex:1.45;min-width:0;display:flex;flex-direction:column;gap:2.4vh}
 .mk-side{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;background:var(--panel);border-radius:3vh;padding:3vh 2vw;position:relative}
 .mk-qbox{flex:1;min-height:0;background:var(--panel);border:3px solid var(--line);border-radius:2.6vh;padding:2.6vh 2.4vw;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:1.4vh;width:100%}
@@ -271,17 +271,14 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 <!-- Making time (lessons) -->
 <div class="make" id="make" hidden>
   <div class="mk-main">
-    <div class="band"><span>MAKING TIME</span><span class="zh">创作时间</span></div>
     <button class="mk-qbox" id="mkQ" type="button">
-      <div class="mk-qlbl"><span>Today's question</span><span class="zh">今天的问题</span><span class="mk-qstep" id="mkQStep"></span></div>
+      <div class="mk-qlbl"><span>Today's question</span><span class="mk-qstep" id="mkQStep"></span></div>
       <div class="mk-qen" id="mkQEn"></div>
       <div class="mk-qzh zh" id="mkQZh"></div>
-      <div class="mk-qhint">Teacher: tap to change the question</div>
     </button>
     <div class="loop" id="loop"></div>
   </div>
   <div class="mk-side">
-    <div class="mk-tlbl">Making time <span class="zh">创作时间</span></div>
     <div class="ring" id="ring">
       <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bgc" cx="50" cy="50" r="44"/><circle class="fg" id="ringFg" cx="50" cy="50" r="44"/></svg>
       <div class="ring-t"><strong id="mkTime">10:00</strong><small id="mkTSub">minutes 分钟</small></div>

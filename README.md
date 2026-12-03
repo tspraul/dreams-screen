@@ -72,7 +72,7 @@ Change these in Setup any time.
 A second screen for the making part of a lesson. It shows **today's question**, the lab's **Think · Make · Improve** loop (想一想 · 做一做 · 改一改) and a **timer**. The bottom bar stays: Snap, Music and Clean up still work.
 
 1. Tap **Teacher: Making time** on the bottom bar.
-2. **Question:** tap the big question box → tap a question. The Chinese is already written. Picking a question also lights up its step on the loop.
+2. **Question:** tap the question → tap a question. The Chinese is already written. Picking a question also lights up its step on the loop.
 3. **Step:** tap Think, Make or Improve to move "We are here".
 4. **Timer:** tap the minutes (5–40), then **Start**. The music starts with the timer.
    - **Pause** stops the timer and the music and shows "Freeze! Eyes on the screen" — use it to get everyone's attention. **Keep going** carries on.
