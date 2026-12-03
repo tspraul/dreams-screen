@@ -69,7 +69,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .chip strong{font-size:4vw;color:var(--orange);font-variant-numeric:tabular-nums}
 
 /* bottom bar */
-.bar{position:absolute;left:0;right:0;bottom:0;height:9vh;background:#220B44;border-top:1px solid var(--line);display:flex;align-items:center;gap:1.2vw;padding:0 1.6vw}
+.bar{position:absolute;left:0;right:0;bottom:0;height:9vh;background:#220B44;border-top:1px solid var(--line);display:flex;align-items:center;gap:.8vw;padding:0 1.2vw}
 .bbtn{height:6.4vh;border-radius:1.4vh;border:2px solid var(--line);background:var(--panel);padding:0 1.6vw;font-size:2vw;font-weight:800;display:flex;align-items:center;gap:.8vw;white-space:nowrap}
 .bbtn .zh{font-weight:700;font-size:.85em}
 .bbtn.snap{background:var(--orange);border-color:var(--orange);color:#fff}
@@ -77,7 +77,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .bbtn svg{width:3vh;height:3vh;flex:none}
 .song{flex:1;min-width:0;color:var(--muted);font-size:1.4vw;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bbtn.clean{border-color:var(--orange);color:#FDBA74}
-.bbtn{font-size:1.8vw}
+.bbtn{font-size:1.6vw;padding:0 1.1vw;flex:none}
 .next{display:flex;flex-direction:column;align-items:flex-end;line-height:1.05;padding:0 .6vw;white-space:nowrap}
 .next small{font-size:1.2vw;color:var(--muted);font-weight:700}
 .next strong{font-size:3vw;font-weight:900;color:var(--orange);font-variant-numeric:tabular-nums}
@@ -230,7 +230,6 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .viewer .vbtn{position:absolute;height:9vh;min-width:9vh;border-radius:1.6vh;border:0;background:rgba(43,15,84,.85);color:#fff;font-size:3vh;font-weight:900;padding:0 2vw}
 .viewer .vprev{left:2vw;top:50%;margin-top:-4.5vh}.viewer .vnext{right:2vw;top:50%;margin-top:-4.5vh}
 .viewer .vclose{right:2vw;top:2vh}
-.viewer .vcount{position:absolute;left:2vw;top:2vh;font-size:2.4vh;font-weight:800;color:var(--muted)}
 
 /* question picker */
 .qpick{position:absolute;top:0;right:0;bottom:0;left:0;z-index:8;background:#220B44;overflow:auto;padding:8vh 3vw 4vh;font-size:20px}
@@ -251,6 +250,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .qadd input,.qadd select{font:inherit;font-size:20px;background:#2B0F54;color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;box-sizing:border-box}
 .pl{position:absolute;top:0;right:0;bottom:9vh;left:0;z-index:25;background:#220B44;display:flex;flex-direction:column;padding:3vh 4vw 2vh;gap:1.6vh}
 .pl .top h1{margin:0;font-size:3vw}
+.pl .btn{font-size:1.8vw;padding:1.2vh 2vw}
 .pl-list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:1vh}
 .pl-song{display:flex;align-items:center;gap:1.4vw;background:var(--panel);border:3px solid var(--line);border-radius:1.4vh;padding:1.4vh 1.6vw;text-align:left;font-size:2vw;font-weight:700}
 .pl-song .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -312,8 +312,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
     <button class="vbtn vprev" id="vPrev" type="button" aria-label="Previous photo">‹</button>
     <button class="vbtn vnext" id="vNext" type="button" aria-label="Next photo">›</button>
     <button class="vbtn vclose" id="vClose" type="button">✕ Close</button>
-    <div class="vcount" id="vCount"></div>
-    <div class="cap"><span>What you made</span><span class="zh">你们的作品</span></div>
+    <div class="cap"><span>What you made</span><span class="zh">你们的作品</span><span class="tag" id="vCount"></span></div>
   </div>
   <!-- question picker -->
   <div class="qpick" id="qpick" hidden>
@@ -1235,7 +1234,7 @@ function exitMaking(){
   refresh(); buildSeq(); pos = 0; resumeLoop();
 }
 function modeLabel(){
-  $('modeBtn').textContent = making.on ? 'Teacher: Recess screen' : 'Teacher: Making time';
+  $('modeBtn').textContent = making.on ? 'Teacher: Recess' : 'Teacher: Making time';
 }
 $('modeBtn').addEventListener('click', () => { if (making.on) exitMaking(); else enterMaking(); });
 

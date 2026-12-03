@@ -84,7 +84,7 @@ A second screen for the making part of a lesson. It shows **today's question**, 
    - At 2 minutes left the screen turns orange and chimes once.
    - At 0 it chimes, the music stops and it shows "Time's up!", with **+5 min** or **Clean up** (the usual 6-minute clean-up and line-up).
 5. **Photos:** students tap **Snap your build 拍作品** as usual. When they keep a photo, it shows full screen for 8 seconds, then the lesson screen comes back. Tap ‹ › to look through this lesson's photos (it then stays open until **✕ Close**). Photos also join the recess slideshow.
-6. **Back to recess:** tap **Teacher: Recess screen**. It also goes back by itself after the class lines up, after 90 minutes with no timer running, or the next morning.
+6. **Back to recess:** tap **Teacher: Recess**. It also goes back by itself after the class lines up, after 90 minutes with no timer running, or the next morning.
 
 **Add your own question:** in the question list, scroll down to **Add your own question** → English (Chinese optional) → pick its step → **Add question**. It's only on that screen. Remove it with ✕ (tap twice). To add a question for every screen, add it to the `QUESTIONS` list in `index.html`.
 
