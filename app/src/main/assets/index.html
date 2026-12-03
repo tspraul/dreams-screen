@@ -166,6 +166,82 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .vol{display:flex;align-items:center;gap:14px}
 .vol input{width:320px;max-width:60vw;height:30px}
 .small{font-size:16px;color:var(--muted)}
+
+/* ---------- Making time (lessons): question + Think·Make·Improve + timer. Covers the slideshow; bottom bar stays. ---------- */
+:root{--think:#0A55E0;--make:#EE6400;--improve:#006E3A;--think-l:#8FB4FF;--make-l:#FFB37A;--improve-l:#6EE7A8}
+.make{position:absolute;top:0;right:0;bottom:9vh;left:0;z-index:5;background:var(--bg);display:flex;gap:3vw;padding:7vh 3.5vw 3vh}
+.mk-main{flex:1.45;min-width:0;display:flex;flex-direction:column;gap:2.4vh}
+.mk-side{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;background:var(--panel);border-radius:3vh;padding:3vh 2vw;position:relative}
+.mk-qbox{flex:1;min-height:0;background:var(--panel);border:3px solid var(--line);border-radius:2.6vh;padding:2.6vh 2.4vw;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:1.4vh;width:100%}
+.mk-qlbl{display:flex;align-items:center;gap:1vw;font-size:1.7vw;font-weight:800;color:var(--muted)}
+.mk-qlbl .zh{color:var(--muted)}
+.mk-qstep{border-radius:999px;padding:.3vh 1vw;color:#fff;font-size:1.4vw}
+.mk-qen{font-size:4.2vw;font-weight:900;line-height:1.08}
+.mk-qzh{font-size:2.9vw;font-weight:700;line-height:1.2}
+.mk-qhint{font-size:1.2vw;color:var(--muted);font-weight:700;margin-top:.6vh}
+/* the loop: three circles with two-way arrows, words under each */
+.loop{flex:none;display:flex;align-items:flex-start;justify-content:space-between;padding-top:4.4vh}
+.stc{display:flex;flex-direction:column;align-items:center;gap:1.4vh;width:15vw}
+.stp{position:relative;width:19vh;height:19vh;border-radius:50%;border:.6vh solid;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;transition:transform .3s,opacity .3s;opacity:.55}
+.stp b{font-size:2.4vw;font-weight:900}
+.stp span{font-size:1.8vw;font-weight:700}
+.stc.s0 .stp{border-color:var(--think);color:var(--think-l)}
+.stc.s1 .stp{border-color:var(--make);color:var(--make-l)}
+.stc.s2 .stp{border-color:var(--improve);color:var(--improve-l)}
+.stc.on .stp{opacity:1;color:#fff;transform:scale(1.1)}
+.stc.s0.on .stp{background:var(--think)}.stc.s1.on .stp{background:var(--make)}.stc.s2.on .stp{background:var(--improve)}
+.stw{text-align:center;font-size:1.3vw;font-weight:700;line-height:1.3;opacity:.6}
+.stw .zh{display:block;font-size:.95em}
+.stc.s0 .stw{color:var(--think-l)}.stc.s1 .stw{color:var(--make-l)}.stc.s2 .stw{color:var(--improve-l)}
+.stc.on .stw{opacity:1}
+.stc.s0 .stw .zh,.stc.s1 .stw .zh,.stc.s2 .stw .zh{color:inherit}
+.arw{flex:1;align-self:flex-start;margin-top:7.5vh;height:4vh;color:var(--muted);opacity:.7}
+.arw svg{width:100%;height:100%}
+.here{position:absolute;top:-4.6vh;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:var(--bg);border-radius:999px;padding:.3vh .9vw;font-size:1.2vw;font-weight:900}
+/* timer */
+.mk-tlbl{font-size:1.9vw;font-weight:800;text-align:center}
+.mk-tlbl .zh{margin-left:.6vw}
+.ring{position:relative;width:34vh;height:34vh;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .bgc{stroke:#25104A}
+.ring .fg{stroke:var(--green);stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke .5s}
+.ring.warn .fg{stroke:var(--orange)}
+.ring.done .fg{stroke:var(--red)}
+.ring-t{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ring-t strong{font-size:9.5vh;font-weight:900;font-variant-numeric:tabular-nums}
+.ring-t small{font-size:2.4vh;color:var(--muted);font-weight:700;margin-top:.8vh}
+.ring.warn .ring-t strong{color:var(--orange)}
+.mk-msg{font-size:2.2vw;font-weight:900;text-align:center;line-height:1.15;min-height:1em}
+.mk-msg .zh{display:block;font-size:.8em}
+.mk-msg.warn{color:var(--orange)}.mk-msg.done{color:#FCA5A5}.mk-msg.pause{color:var(--zh)}
+.mk-row{display:flex;flex-wrap:wrap;gap:.8vw;justify-content:center}
+.mins{min-width:4.8vw;height:6.4vh;border-radius:1.4vh;border:2px solid var(--line);background:#25104A;font-size:2vw;font-weight:900}
+.mins.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tb{height:7.6vh;border-radius:1.6vh;border:0;padding:0 1.8vw;font-size:2vw;font-weight:900;background:#25104A;display:flex;align-items:center;gap:.6vw}
+.tb .zh{font-weight:700;font-size:.85em;color:inherit;opacity:.9}
+.tb.go{background:var(--green);color:#fff}
+.tb.pa{background:var(--orange);color:#fff}
+.tb.sm{height:6vh;font-size:1.6vw;border:2px solid var(--line)}
+.make.paused .mk-main{opacity:.45}
+/* question picker */
+.qpick{position:absolute;top:0;right:0;bottom:0;left:0;z-index:8;background:#220B44;overflow:auto;padding:8vh 3vw 4vh;font-size:20px}
+.qpick .top h1{margin:0;font-size:32px}
+.qcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.qcol h2{margin:0 0 10px;font-size:26px;border-radius:12px;padding:8px 14px;color:#fff}
+.qcol h2 span{font-weight:700;margin-left:8px;font-size:22px}
+.qcol.s0 h2{background:var(--think)}.qcol.s1 h2{background:var(--make)}.qcol.s2 h2{background:var(--improve)}
+.qlist{display:flex;flex-direction:column;gap:8px}
+.qbtn{position:relative;background:var(--panel);border:3px solid var(--line);border-radius:12px;padding:10px 14px;text-align:left;display:flex;flex-direction:column;gap:2px}
+.qbtn b{font-size:20px}
+.qbtn span{font-size:17px;color:var(--zh)}
+.qbtn small{font-size:14px;color:var(--muted);font-weight:700}
+.qbtn.on{border-color:var(--ink);background:#4A2560}
+.qbtn .x{top:6px;right:6px;display:flex;align-items:center;justify-content:center}
+.qadd{display:grid;grid-template-columns:1fr 1fr 220px;gap:10px 14px;align-items:end;max-width:1300px}
+.qadd label{display:flex;flex-direction:column;gap:4px;font-size:16px;color:var(--muted);font-weight:700}
+.qadd input,.qadd select{font:inherit;font-size:20px;background:#2B0F54;color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;box-sizing:border-box}
+.bbtn.mode{border-color:var(--think);color:#BFD3FF}
 </style>
 </head>
 <body>
@@ -192,6 +268,43 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   </div>
 </div>
 
+<!-- Making time (lessons) -->
+<div class="make" id="make" hidden>
+  <div class="mk-main">
+    <div class="band"><span>MAKING TIME</span><span class="zh">创作时间</span></div>
+    <button class="mk-qbox" id="mkQ" type="button">
+      <div class="mk-qlbl"><span>Today's question</span><span class="zh">今天的问题</span><span class="mk-qstep" id="mkQStep"></span></div>
+      <div class="mk-qen" id="mkQEn"></div>
+      <div class="mk-qzh zh" id="mkQZh"></div>
+      <div class="mk-qhint">Teacher: tap to change the question</div>
+    </button>
+    <div class="loop" id="loop"></div>
+  </div>
+  <div class="mk-side">
+    <div class="mk-tlbl">Making time <span class="zh">创作时间</span></div>
+    <div class="ring" id="ring">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bgc" cx="50" cy="50" r="44"/><circle class="fg" id="ringFg" cx="50" cy="50" r="44"/></svg>
+      <div class="ring-t"><strong id="mkTime">10:00</strong><small id="mkTSub">minutes 分钟</small></div>
+    </div>
+    <div class="mk-msg" id="mkMsg"></div>
+    <div class="mk-row" id="mkMins"></div>
+    <div class="mk-row" id="mkBtns"></div>
+  </div>
+  <!-- question picker -->
+  <div class="qpick" id="qpick" hidden>
+    <div class="top"><h1 class="grow">Choose today's question <span class="zh">选择今天的问题</span></h1><button class="btn primary" id="qpDone" type="button">Done</button></div>
+    <p class="hint" style="color:var(--muted);margin:8px 0 0">Tap a question. The Chinese is already written. Choosing a question also lights up its step on the loop.</p>
+    <div class="qcols" id="qcols"></div>
+    <h3 style="margin:26px 0 6px;font-size:22px">Add your own question (on this screen)</h3>
+    <div class="qadd">
+      <label>Question (English)<input type="text" id="qaEn" placeholder="How can you make it roll farther?"></label>
+      <label>问题（中文）optional<input type="text" id="qaZh"></label>
+      <label>Step<select id="qaStep"><option value="0">Think</option><option value="1">Make</option><option value="2">Improve</option></select></label>
+    </div>
+    <div class="top" style="margin-top:10px"><button class="btn primary" id="qaBtn" type="button">Add question</button><span class="msg" id="qaMsg"></span></div>
+  </div>
+</div>
+
 <div class="clock" id="clock">--:--</div>
 <div class="chip" id="chip" hidden><small id="chipLbl">Clean-up at 11:52</small><strong id="chipTime">0:00</strong></div>
 
@@ -206,6 +319,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5v14l10-7zM16 5h3v14h-3z"/></svg></button>
   <div class="song" id="song"></div>
   <div class="next" id="next" hidden><small id="nextLbl">Clean-up at 11:52 收拾</small><strong id="nextTime">0:00</strong></div>
+  <button class="bbtn mode" id="modeBtn" type="button">Teacher: Making time</button>
   <button class="bbtn clean" id="cleanNowBtn" type="button">Clean up now <span class="zh">收拾</span></button>
 </div>
 
@@ -475,7 +589,7 @@ const DEFAULTS = {
     {id:'g2',  label:'Grade 2',   start:'11:52', end:'11:56', on:true},
     {id:'g35', label:'Grades 3–5', start:'12:23', end:'12:26', on:true}
   ],
-  photoSec:8, challengeSec:20, volume:50, skipped:{}, ideaPicks:{}, custom:[], sheetUrl:'', v:4
+  photoSec:8, challengeSec:20, volume:50, skipped:{}, ideaPicks:{}, custom:[], sheetUrl:'', myQuestions:[], v:4
 };
 let cfg = load();
 function load(){
@@ -626,7 +740,7 @@ function step(){
   }
 }
 function pauseLoop(){ paused = true; clearTimeout(loopT); try{ $('clipVid').pause(); }catch(e){} }
-function resumeLoop(){ if(!paused) return; paused = false; step(); }
+function resumeLoop(){ if(!paused || making.on) return; paused = false; step(); }
 
 /* ---------- clock + clean-up schedule ---------- */
 const pad = n => String(n).padStart(2,'0');
@@ -669,6 +783,7 @@ function tick(){
       if (s > now && (!up || s < up.s)) up = {s, t};
     }
   }
+  if (making.on){ up = null; next = null; }   // the lesson timer is the countdown in Making time
   $('next').hidden = !up;
   if (up){
     const left = Math.ceil((up.s-now)/1000);
@@ -689,6 +804,7 @@ function tick(){
     }
   }
   if (lineUntil && now > lineUntil){ endLine(); }
+  makeTick();
 }
 function startClean(id, end, manual){
   active = {id, end, manual};
@@ -697,6 +813,7 @@ function startClean(id, end, manual){
   try{ S && S.musicStop(); }catch(e){}
   updateMusic();
   pauseLoop();
+  makePauseForClean();
   $('lineNow').hidden = true; $('clean').hidden = false;
   $('lineTime').textContent = fmt(Math.ceil((end-Date.now())/1000));
   chime(2);
@@ -707,7 +824,7 @@ function endClean(){
   $('clean').hidden = true; $('lineNow').hidden = true; $('cleanNowBtn').hidden = false;
   resumeLoop();
 }
-function endLine(){ lineUntil = 0; $('lineNow').hidden = true; $('cleanNowBtn').hidden = false; resumeLoop(); }
+function endLine(){ lineUntil = 0; $('lineNow').hidden = true; $('cleanNowBtn').hidden = false; if (making.on) exitMaking(); else resumeLoop(); }
 $('skipBtn').addEventListener('click', endClean);
 $('lineOkBtn').addEventListener('click', endLine);
 $('cleanNowBtn').addEventListener('click', () => startClean('manual', Date.now() + 6*60000, true));
@@ -845,7 +962,7 @@ clk.addEventListener('pointerdown', e => { try{ clk.setPointerCapture(e.pointerI
 
 function openSetup(){ pauseLoop(); $('setup').hidden = false; renderSetup(); $('setup').scrollTop = 0; }
 $('closeSetup').addEventListener('click', () => { $('setup').hidden = true; refresh(); buildSeq(); pos = 0; resumeLoop(); });
-window.onBack = () => { if (!$('setup').hidden) $('closeSetup').click(); else if (!$('cam').hidden) closeCam(); };
+window.onBack = () => { if (!$('setup').hidden) $('closeSetup').click(); else if (!$('cam').hidden) closeCam(); else if (!$('qpick').hidden) closePicker(); };
 
 function armX(btn, go){
   let armed = false, t = null;
@@ -968,8 +1085,212 @@ $('addBtn').addEventListener('click', () => {
   renderChallenge(); renderSetup();
 });
 
+/* ---------- Making time (lessons) ----------
+   A second screen for the making part of a lesson: today's question, the lab's Think · Make · Improve loop,
+   and a timer that starts and stops the music. Start it from the bottom bar ("Teacher: Making time").
+   It goes back to the recess screen by itself after the class lines up, after 90 minutes with no timer running, or the next day. */
+const STEPS = [
+  {en:'Think',   zh:'想一想', words:'ask · imagine · plan',    wordsZh:'提问 · 想象 · 计划'},
+  {en:'Make',    zh:'做一做', words:'build · try it out',       wordsZh:'动手做 · 试一试'},
+  {en:'Improve', zh:'改一改', words:'test · change · share',    wordsZh:'测试 · 修改 · 分享'}
+];
+/* guiding questions (Chinese written in advance). step: 0 Think, 1 Make, 2 Improve. Add new ones here. */
+const QUESTIONS = [
+  {id:'t-today',   step:0, en:'What will you make today?',                 zh:'你今天要做什么？'},
+  {id:'t-who',     step:0, en:'Who is it for? What do they need?',         zh:'这是为谁做的？他们需要什么？'},
+  {id:'t-problem', step:0, en:'What problem are you solving?',             zh:'你要解决什么问题？'},
+  {id:'t-rules',   step:0, en:'What are the rules for this challenge?',    zh:'这次挑战有什么规则？'},
+  {id:'t-ideas',   step:0, en:'How many different ideas can you think of?',zh:'你能想出多少个不同的点子？'},
+  {id:'t-choose',  step:0, en:'Which idea will you try first? Why?',       zh:'你先试哪个点子？为什么？'},
+  {id:'t-mat',     step:0, en:'Which materials could work best?',          zh:'哪些材料可能最好用？'},
+  {id:'m-first',   step:1, en:'What part will you build first?',           zh:'你先做哪一部分？'},
+  {id:'m-join',    step:1, en:'How will you join the parts?',              zh:'你要怎么把各部分连起来？'},
+  {id:'m-strong',  step:1, en:'How can you make it stronger?',             zh:'怎样让它更坚固？'},
+  {id:'m-plan',    step:1, en:'What did you change from your plan? Why?',  zh:'你改了计划里的什么？为什么？'},
+  {id:'m-know',    step:1, en:'How did you know that would work?',         zh:'你怎么知道这样会成功？'},
+  {id:'m-stuck',   step:1, en:'Stuck? What else could you try?',           zh:'卡住了？还可以试试什么？'},
+  {id:'m-help',    step:1, en:'Who could help you? Who could you help?',   zh:'谁能帮你？你能帮谁？'},
+  {id:'i-test',    step:2, en:'How will you test it?',                     zh:'你要怎么测试它？'},
+  {id:'i-happen',  step:2, en:'What happened when you tested it?',         zh:'测试的时候发生了什么？'},
+  {id:'i-break',   step:2, en:'Where did it break or not work?',           zh:'哪里坏了或者不成功？'},
+  {id:'i-one',     step:2, en:'What is one thing you will change?',        zh:'你要改进的一件事是什么？'},
+  {id:'i-fair',    step:2, en:'Is it a fair test?',                        zh:'这是公平的测试吗？'},
+  {id:'i-mistake', step:2, en:'What did a mistake teach you?',             zh:'一个错误让你学到了什么？'},
+  {id:'i-share',   step:2, en:'How will you explain your design to a friend?', zh:'你会怎么向朋友介绍你的设计？'}
+];
+const MINUTES = [5, 10, 15, 20, 30, 40];
+const MAKE_IDLE_MS = 90*60000;
+let making = loadMaking();
+function loadMaking(){
+  const blank = {on:false, day:'', q:'t-today', step:0, mins:10, state:'idle', end:0, left:0, total:0, warned:false, touched:0};
+  try{ const m = JSON.parse(localStorage.getItem('dreamsMaking')||'null'); if (m) return Object.assign(blank, m); }catch(e){}
+  return blank;
+}
+function saveMaking(){ try{ localStorage.setItem('dreamsMaking', JSON.stringify(making)); }catch(e){} }
+function allQuestions(){ return QUESTIONS.concat((cfg.myQuestions||[]).map(q => Object.assign({mine:true}, q))); }
+function curQuestion(){ const all = allQuestions(); return all.find(q => q.id === making.q) || all[0]; }
+function touch(){ making.touched = Date.now(); saveMaking(); }
+
+function musicOn(){ if (!S) return; try{ S.musicVolume(cfg.volume/100); S.musicPlay(); }catch(e){} setTimeout(updateMusic, 300); }
+function musicOff(){ if (!S) return; try{ S.musicPause(); }catch(e){} setTimeout(updateMusic, 300); }
+
+function enterMaking(){
+  if (!making.on){ making.on = true; making.day = today(); if (making.state === 'done') making.state = 'idle'; }
+  touch();
+  pauseLoop();
+  $('make').hidden = false;
+  renderMaking(); renderMakeControls(); makeTick();
+  modeLabel();
+}
+function exitMaking(){
+  if (making.state === 'run') musicOff();
+  making.on = false; making.state = 'idle'; making.warned = false; saveMaking();
+  $('make').hidden = true; $('qpick').hidden = true;
+  modeLabel();
+  tick();
+  refresh(); buildSeq(); pos = 0; resumeLoop();
+}
+function modeLabel(){
+  $('modeBtn').textContent = making.on ? 'Teacher: Recess screen' : 'Teacher: Making time';
+}
+$('modeBtn').addEventListener('click', () => { if (making.on) exitMaking(); else enterMaking(); });
+
+/* question + loop */
+function renderMaking(){
+  const q = curQuestion(), st = STEPS[q.step] ? q.step : 0;
+  $('mkQEn').textContent = q.en; $('mkQZh').textContent = q.zh || '';
+  const chip = $('mkQStep'); chip.textContent = STEPS[st].en + ' ' + STEPS[st].zh; chip.style.background = ['var(--think)','var(--make)','var(--improve)'][st];
+  const loop = $('loop'); loop.replaceChildren();
+  const arrow = '<svg viewBox="0 0 100 20" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 7H90M80 2l10 5-10 5"/><path d="M90 15H10M20 10l-10 5 10 5"/></svg>';
+  STEPS.forEach((s, i) => {
+    if (i){ const a = document.createElement('div'); a.className = 'arw'; a.innerHTML = arrow; loop.append(a); }
+    const c = document.createElement('div'); c.className = 'stc s' + i + (making.step === i ? ' on' : '');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'stp';
+    b.setAttribute('aria-label', s.en + ' step');
+    const en = document.createElement('b'); en.textContent = s.en; const zh = document.createElement('span'); zh.textContent = s.zh;
+    b.append(en, zh);
+    if (making.step === i){ const h = document.createElement('div'); h.className = 'here'; h.textContent = 'We are here 我们在这里'; b.append(h); }
+    b.addEventListener('click', () => { making.step = i; touch(); renderMaking(); });
+    const w = document.createElement('div'); w.className = 'stw'; w.textContent = s.words;
+    const wz = document.createElement('span'); wz.className = 'zh'; wz.textContent = s.wordsZh; w.append(wz);
+    c.append(b, w); loop.append(c);
+  });
+}
+
+/* timer: idle → run ⇄ pause → done. Music follows the timer. */
+function remaining(){
+  if (making.state === 'run') return Math.max(0, making.end - Date.now());
+  if (making.state === 'pause') return making.left;
+  if (making.state === 'done') return 0;
+  return making.mins * 60000;
+}
+function setState(st){ making.state = st; touch(); renderMakeControls(); makeTick(); }
+function tStart(){ making.total = making.mins*60000; making.end = Date.now() + making.total; making.warned = making.total < 5*60000; setState('run'); musicOn(); }
+function tPause(){ making.left = remaining(); setState('pause'); musicOff(); chime(1); }
+function tResume(){ making.end = Date.now() + making.left; setState('run'); musicOn(); }
+function tStop(){ setState('idle'); musicOff(); }
+function tAdd(min){
+  const ms = min*60000;
+  if (making.state === 'done'){ making.end = Date.now() + ms; making.total = ms; making.warned = ms < 5*60000; setState('run'); musicOn(); return; }
+  if (making.state === 'run') making.end += ms; else making.left += ms;
+  making.total = Math.max(making.total, remaining());
+  if (remaining() > 2*60000 && making.total >= 5*60000) making.warned = false;
+  touch(); makeTick();
+}
+function tDone(quiet){ setState('done'); musicOff(); if (!quiet) chime(3); }
+function makePauseForClean(){ if (making.on && making.state === 'run'){ making.left = remaining(); making.state = 'pause'; saveMaking(); renderMakeControls(); } }
+
+function tb(cls, en, zh, fn){
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'tb ' + cls;
+  b.append(document.createTextNode(en + ' ')); if (zh){ const z = document.createElement('span'); z.className = 'zh'; z.textContent = zh; b.append(z); }
+  b.addEventListener('click', fn); return b;
+}
+function renderMakeControls(){
+  const minsRow = $('mkMins'), btns = $('mkBtns'); minsRow.replaceChildren(); btns.replaceChildren();
+  const st = making.state;
+  minsRow.hidden = st !== 'idle';
+  if (st === 'idle'){
+    MINUTES.forEach(m => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'mins' + (m === making.mins ? ' on' : ''); b.textContent = m;
+      b.addEventListener('click', () => { making.mins = m; touch(); renderMakeControls(); makeTick(); });
+      minsRow.append(b);
+    });
+    btns.append(tb('go', '▶ Start', '开始', tStart));
+  } else if (st === 'run'){
+    btns.append(tb('pa', '❚❚ Pause', '暂停', tPause), tb('sm', '+1 min', '加1分钟', () => tAdd(1)), tb('sm', 'Stop timer', '', tStop));
+  } else if (st === 'pause'){
+    btns.append(tb('go', '▶ Keep going', '继续', tResume), tb('sm', '+1 min', '加1分钟', () => tAdd(1)), tb('sm', 'Stop timer', '', tStop));
+  } else {
+    btns.append(tb('go', '+5 min', '加5分钟', () => tAdd(5)), tb('pa', 'Clean up', '收拾', () => startClean('manual', Date.now() + 6*60000, true)), tb('sm', 'New timer', '新计时', tStop));
+  }
+  $('make').classList.toggle('paused', st === 'pause');
+}
+const RING_LEN = 2 * Math.PI * 44;
+function makeTick(){
+  if (!making.on) return;
+  const now = Date.now();
+  if (making.day !== today() || (making.state !== 'run' && now - (making.touched||0) > MAKE_IDLE_MS)){ exitMaking(); return; }
+  if (making.state === 'run' && making.end <= now){ tDone(now - making.end > 10000); return; }
+  const left = remaining(), sec = Math.ceil(left/1000), st = making.state;
+  if (st === 'run' && !making.warned && left <= 2*60000){ making.warned = true; saveMaking(); chime(1); }
+  $('mkTime').textContent = fmt(sec);
+  $('mkTSub').textContent = st === 'idle' ? 'minutes 分钟' : st === 'done' ? '' : 'left 剩余';
+  const frac = st === 'idle' ? 1 : (making.total ? Math.min(1, left / making.total) : 0);
+  const fg = $('ringFg'); fg.style.strokeDasharray = RING_LEN; fg.style.strokeDashoffset = RING_LEN * (1 - frac);
+  const warn = st === 'run' && left <= 2*60000;
+  $('ring').classList.toggle('warn', warn);
+  $('ring').classList.toggle('done', st === 'done');
+  const msg = $('mkMsg');
+  if (st === 'done'){ msg.className = 'mk-msg done'; msg.innerHTML = "Time's up! Stop and look.<span class=\"zh\">时间到！停一停，看一看。</span>"; }
+  else if (st === 'pause'){ msg.className = 'mk-msg pause'; msg.innerHTML = 'Freeze! Eyes on the screen.<span class="zh">停！请看屏幕。</span>'; }
+  else if (warn){ msg.className = 'mk-msg warn'; msg.innerHTML = (sec > 60 ? '2 minutes left. Finish up!' : 'Almost time!') + '<span class="zh">' + (sec > 60 ? '还剩2分钟，快完成吧！' : '马上到时间！') + '</span>'; }
+  else if (st === 'idle'){ msg.className = 'mk-msg'; msg.innerHTML = '<span style="font-size:.7em;color:var(--muted)">Teacher: pick the minutes, then Start</span>'; }
+  else { msg.className = 'mk-msg'; msg.textContent = ''; }
+}
+
+/* question picker */
+function openPicker(){ $('qpick').hidden = false; $('qpick').scrollTop = 0; renderPicker(); }
+function closePicker(){ $('qpick').hidden = true; }
+$('mkQ').addEventListener('click', openPicker);
+$('qpDone').addEventListener('click', closePicker);
+function renderPicker(){
+  const cols = $('qcols'); cols.replaceChildren();
+  STEPS.forEach((s, i) => {
+    const col = document.createElement('div'); col.className = 'qcol s' + i;
+    const h = document.createElement('h2'); h.textContent = s.en; const hz = document.createElement('span'); hz.textContent = s.zh; h.append(hz);
+    const list = document.createElement('div'); list.className = 'qlist';
+    allQuestions().filter(q => q.step === i).forEach(q => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'qbtn' + (q.id === making.q ? ' on' : '');
+      const en = document.createElement('b'); en.textContent = q.en; const zh = document.createElement('span'); zh.textContent = q.zh || '(no Chinese yet)';
+      b.append(en, zh);
+      if (q.mine){
+        const sm = document.createElement('small'); sm.textContent = 'Added on this screen'; b.append(sm);
+        const x = document.createElement('span'); x.className = 'x'; x.setAttribute('role','button'); x.setAttribute('aria-label','Remove this question'); x.textContent = '✕';
+        armX(x, () => { cfg.myQuestions = (cfg.myQuestions||[]).filter(k => k.id !== q.id); save(); if (making.q === q.id) making.q = QUESTIONS[0].id; touch(); renderPicker(); renderMaking(); });
+        x.addEventListener('click', e => e.stopPropagation());
+        b.append(x);
+      }
+      b.addEventListener('click', () => { making.q = q.id; making.step = q.step; touch(); renderMaking(); closePicker(); });
+      list.append(b);
+    });
+    col.append(h, list); cols.append(col);
+  });
+}
+$('qaBtn').addEventListener('click', () => {
+  const en = $('qaEn').value.trim(), m = $('qaMsg');
+  if (!en){ m.className = 'msg err'; m.textContent = 'Type the question in English first.'; return; }
+  const q = {id:'myq:' + Date.now(), step: +$('qaStep').value, en, zh: $('qaZh').value.trim()};
+  cfg.myQuestions = (cfg.myQuestions||[]).concat([q]); save();
+  making.q = q.id; making.step = q.step; touch();
+  $('qaEn').value = ''; $('qaZh').value = '';
+  m.className = 'msg ok'; m.textContent = 'Added and showing now.';
+  renderPicker(); renderMaking();
+});
+
 /* ---------- start ---------- */
 refresh(); buildSeq(); step(); updateMusic();
+if (making.on && making.day === today()) enterMaking(); else if (making.on){ making.on = false; making.state = 'idle'; saveMaking(); }
+modeLabel();
 setInterval(tick, 1000); tick();
 checkSheet(); setInterval(checkSheet, 15*60*1000);
 setInterval(updateMusic, 5000);

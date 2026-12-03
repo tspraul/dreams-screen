@@ -6,6 +6,7 @@ The big screen in the DREAMS Lab main studio. It runs on its own all day on the 
 - **"Snap your build 拍作品"**: kids hold their project up to the MAXHUB camera and take a photo. Photos join the slideshow and delete themselves after 4 weeks.
 - **How-to clips**: short silent videos, one after each round of photos.
 - **Music** for making time, played from songs copied off a USB stick.
+- **Making time** for lessons: today's question, the Think · Make · Improve loop and a timer that runs the music (see below).
 - **Clean-up, automatically, Monday to Friday**: the music stops, the screen shows the 4 clean-up steps and counts down to line-up time, then shows "Line up now!" for 4 minutes, until the half hour.
 
 | Group | Clean-up starts | Line up at |
@@ -66,6 +67,23 @@ Change these in Setup any time.
 
 **Clean up early:** tap **Clean up now 收拾** on the bottom bar (6-minute countdown).
 
+### Making time (lessons)
+
+A second screen for the making part of a lesson. It shows **today's question**, the lab's **Think · Make · Improve** loop (想一想 · 做一做 · 改一改) and a **timer**. The bottom bar stays: Snap, Music and Clean up still work.
+
+1. Tap **Teacher: Making time** on the bottom bar.
+2. **Question:** tap the big question box → tap a question. The Chinese is already written. Picking a question also lights up its step on the loop.
+3. **Step:** tap Think, Make or Improve to move "We are here".
+4. **Timer:** tap the minutes (5–40), then **Start**. The music starts with the timer.
+   - **Pause** stops the timer and the music and shows "Freeze! Eyes on the screen" — use it to get everyone's attention. **Keep going** carries on.
+   - At 2 minutes left the screen turns orange and chimes once.
+   - At 0 it chimes, the music stops and it shows "Time's up!", with **+5 min** or **Clean up** (the usual 6-minute clean-up and line-up).
+5. **Back to recess:** tap **Teacher: Recess screen**. It also goes back by itself after the class lines up, after 90 minutes with no timer running, or the next morning.
+
+**Add your own question:** in the question list, scroll down to **Add your own question** → English (Chinese optional) → pick its step → **Add question**. It's only on that screen. Remove it with ✕ (tap twice). To add a question for every screen, add it to the `QUESTIONS` list in `index.html`.
+
+If the recess clean-up time arrives during a lesson, clean-up still takes over and the lesson timer pauses.
+
 ### Naming how-to clips
 
 Name the video file with one of these and the Chinese title appears on screen. Any other name shows in English only.
@@ -96,7 +114,7 @@ Instrumental music works best while kids build. The app shuffles every song in t
 
 ## How it works (for whoever maintains it)
 
-- `app/src/main/assets/index.html` is the whole screen (slideshow, camera, clean-up, setup). Challenges and clip titles are lists at the top of its script; add new ones there.
+- `app/src/main/assets/index.html` is the whole screen (slideshow, camera, clean-up, setup, Making time). Challenges and clip titles are lists at the top of its script; Making time questions are the `QUESTIONS` list further down. Add new ones there.
 - `MainActivity.java` shows the page full screen as `https://dreams.local/`, so the camera works, and serves media from the app's own folders at `/media/photos|clips|music/<file>`.
 - `Library.java` keeps the three media folders, copies from a USB stick through Android's folder picker and deletes photos older than 28 days.
 - `Music.java` plays the music folder, shuffled, with Android's media player.
