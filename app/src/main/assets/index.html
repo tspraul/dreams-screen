@@ -1189,6 +1189,7 @@ function tStop(){ setState('idle'); musicOff(); }
 function tAdd(min){
   const ms = min*60000;
   if (making.state === 'done'){ making.end = Date.now() + ms; making.total = ms; making.warned = ms < 5*60000; setState('run'); musicOn(); return; }
+  if (ms < 0 && remaining() + ms <= 0){ making.left = 0; making.end = Date.now(); tDone(false); return; }
   if (making.state === 'run') making.end += ms; else making.left += ms;
   making.total = Math.max(making.total, remaining());
   if (remaining() > 2*60000 && making.total >= 5*60000) making.warned = false;
@@ -1212,13 +1213,13 @@ function renderMakeControls(){
       b.addEventListener('click', () => { making.mins = m; touch(); renderMakeControls(); makeTick(); });
       minsRow.append(b);
     });
-    btns.append(tb('go', '▶ Start', '开始', tStart));
+    btns.append(tb('go', '▶ Start', '', tStart));
   } else if (st === 'run'){
-    btns.append(tb('pa', '❚❚ Pause', '暂停', tPause), tb('sm', '+1 min', '加1分钟', () => tAdd(1)), tb('sm', 'Stop timer', '', tStop));
+    btns.append(tb('pa', '❚❚ Pause', '', tPause), tb('sm', '−1 min', '', () => tAdd(-1)), tb('sm', '+1 min', '', () => tAdd(1)), tb('sm', 'Stop timer', '', tStop));
   } else if (st === 'pause'){
-    btns.append(tb('go', '▶ Keep going', '继续', tResume), tb('sm', '+1 min', '加1分钟', () => tAdd(1)), tb('sm', 'Stop timer', '', tStop));
+    btns.append(tb('go', '▶ Keep going', '', tResume), tb('sm', '−1 min', '', () => tAdd(-1)), tb('sm', '+1 min', '', () => tAdd(1)), tb('sm', 'Stop timer', '', tStop));
   } else {
-    btns.append(tb('go', '+5 min', '加5分钟', () => tAdd(5)), tb('pa', 'Clean up', '收拾', () => startClean('manual', Date.now() + 6*60000, true)), tb('sm', 'New timer', '新计时', tStop));
+    btns.append(tb('go', '+5 min', '', () => tAdd(5)), tb('pa', 'Clean up', '', () => startClean('manual', Date.now() + 6*60000, true)), tb('sm', 'New timer', '', tStop));
   }
   $('make').classList.toggle('paused', st === 'pause');
 }

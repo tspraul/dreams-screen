@@ -75,6 +75,7 @@ A second screen for the making part of a lesson. It shows **today's question**, 
 2. **Question:** tap the question → tap a question. The Chinese is already written. Picking a question also lights up its step on the loop.
 3. **Step:** tap Think, Make or Improve to move "We are here".
 4. **Timer:** tap the minutes (5–40), then **Start**. The music starts with the timer.
+   - **−1 min** and **+1 min** change the time while it runs or is paused.
    - **Pause** stops the timer and the music and shows "Freeze! Eyes on the screen" — use it to get everyone's attention. **Keep going** carries on.
    - At 2 minutes left the screen turns orange and chimes once.
    - At 0 it chimes, the music stops and it shows "Time's up!", with **+5 min** or **Clean up** (the usual 6-minute clean-up and line-up).
