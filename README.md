@@ -63,6 +63,10 @@ Change these in Setup any time.
 
 **Remove something:** Setup → find it → tap **✕** twice.
 
+**Save photos to a USB stick:** plug in the stick → Setup → **4. Photos** → **Save photos to USB stick**. They go in a folder called `DREAMS photos <date>`. The first time, pick the stick, tap **Use this folder**, then **Allow**. Photos already saved there are skipped, so tapping it again only adds new ones.
+
+**Songs:** tap **Songs 歌单** on the bottom bar to see every song. Tap one to play it; after it, the music carries on shuffled.
+
 **Clean-up screen when the room is empty** (for example, a grade 2 day with no grade 2s): tap **Teacher: hide 隐藏** in the bottom corner. It comes back tomorrow.
 
 **Clean up early:** tap **Clean up now 收拾** on the bottom bar (6-minute countdown).
@@ -79,7 +83,7 @@ A second screen for the making part of a lesson. It shows **today's question**, 
    - **Pause** stops the timer and the music and shows "Freeze! Eyes on the screen" — use it to get everyone's attention. **Keep going** carries on.
    - At 2 minutes left the screen turns orange and chimes once.
    - At 0 it chimes, the music stops and it shows "Time's up!", with **+5 min** or **Clean up** (the usual 6-minute clean-up and line-up).
-5. **Snapshots:** students tap **Snap your build 拍作品** as usual. Photos taken during this lesson appear under the timer. Tap one to show it full screen for the class to talk about; ‹ › flips through them, **✕ Close** goes back. They also join the recess slideshow and delete themselves after 4 weeks, like every photo.
+5. **Photos:** students tap **Snap your build 拍作品** as usual. When they keep a photo, it shows full screen for 8 seconds, then the lesson screen comes back. Tap ‹ › to look through this lesson's photos (it then stays open until **✕ Close**). Photos also join the recess slideshow.
 6. **Back to recess:** tap **Teacher: Recess screen**. It also goes back by itself after the class lines up, after 90 minutes with no timer running, or the next morning.
 
 **Add your own question:** in the question list, scroll down to **Add your own question** → English (Chinese optional) → pick its step → **Add question**. It's only on that screen. Remove it with ✕ (tap twice). To add a question for every screen, add it to the `QUESTIONS` list in `index.html`.
@@ -121,4 +125,5 @@ Instrumental music works best while kids build. The app shuffles every song in t
 - `Library.java` keeps the three media folders, copies from a USB stick through Android's folder picker and deletes photos older than 28 days.
 - `Music.java` plays the music folder, shuffled, with Android's media player.
 - Settings (challenge, clean-up times, volume) are saved on the MAXHUB itself.
+- Pushes to any other branch only check that the app builds (nothing is published).
 - Every push to `main` builds a new APK on GitHub and publishes it to the **latest** release. The signing key is in the repo on purpose, so updates install over the old version.

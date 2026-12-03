@@ -37,6 +37,7 @@ public class MainActivity extends Activity {
     static final String HOST = "dreams.local";
     private static final int REQ_CAMERA = 11;
     private static final int REQ_USB = 12;
+    private static final int REQ_EXPORT = 13;
     private static final String PREFS = "screen";
 
     private WebView web;
@@ -171,9 +172,58 @@ public class MainActivity extends Activity {
         }
     }
 
+    // ---------- saving photos to a USB stick ----------
+
+    private void chooseExportFolder() {
+        Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+        i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+            | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+        try {
+            startActivityForResult(i, REQ_EXPORT);
+        } catch (Exception e) {
+            js("window.onExportDone && window.onExportDone({error:'nopicker'})");
+        }
+    }
+
+    /** Uses the folder chosen last time if that stick is plugged in; otherwise asks. */
+    private void exportPhotos() {
+        String last = getSharedPreferences(PREFS, MODE_PRIVATE).getString("exportTree", null);
+        if (last == null) { chooseExportFolder(); return; }
+        final Uri tree = Uri.parse(last);
+        new Thread(new Runnable() { @Override public void run() {
+            boolean there = false;
+            try {
+                android.database.Cursor c = getContentResolver().query(android.provider.DocumentsContract.buildChildDocumentsUriUsingTree(tree,
+                    android.provider.DocumentsContract.getTreeDocumentId(tree)), null, null, null, null);
+                if (c != null) { c.close(); there = true; }
+            } catch (Exception ignored) { }
+            if (there) {
+                js("window.onExportDone && window.onExportDone(" + Library.exportPhotos(MainActivity.this, tree) + ")");
+            } else {
+                runOnUiThread(new Runnable() { @Override public void run() { chooseExportFolder(); } });
+            }
+        }}).start();
+    }
+
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQ_EXPORT) {
+            if (resultCode != RESULT_OK || data == null || data.getData() == null) {
+                js("window.onExportDone && window.onExportDone({error:'cancelled'})");
+                return;
+            }
+            final Uri tree = data.getData();
+            try {
+                getContentResolver().takePersistableUriPermission(tree,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+            } catch (Exception ignored) { }
+            getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString("exportTree", tree.toString()).apply();
+            new Thread(new Runnable() { @Override public void run() {
+                js("window.onExportDone && window.onExportDone(" + Library.exportPhotos(MainActivity.this, tree) + ")");
+            }}).start();
+            return;
+        }
         if (requestCode != REQ_USB) return;
         if (resultCode != RESULT_OK || data == null || data.getData() == null) {
             js("window.onUsbDone && window.onUsbDone({error:'cancelled'})");
@@ -309,6 +359,15 @@ public class MainActivity extends Activity {
             runOnUiThread(new Runnable() { @Override public void run() { MainActivity.this.chooseUsbFolder(); } });
         }
 
+        @JavascriptInterface public void exportPhotos() {
+            runOnUiThread(new Runnable() { @Override public void run() { MainActivity.this.exportPhotos(); } });
+        }
+
+        @JavascriptInterface public void chooseExportFolder() {
+            runOnUiThread(new Runnable() { @Override public void run() { MainActivity.this.chooseExportFolder(); } });
+        }
+
+        @JavascriptInterface public void musicPlaySong(String name) { music.playSong(name); }
         @JavascriptInterface public void musicPlay() { music.play(); }
         @JavascriptInterface public void musicPause() { music.pause(); }
         @JavascriptInterface public void musicNext() { music.next(); }

@@ -224,24 +224,13 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .tb.pa{background:var(--orange);color:#fff}
 .tb.sm{height:6vh;font-size:1.6vw;border:2px solid var(--line)}
 .make.paused .mk-main{opacity:.45}
-.ring{width:29vh;height:29vh}
-.ring-t strong{font-size:8vh}
-.mk-side{justify-content:flex-start;padding-top:3.5vh;gap:1.8vh}
-.mk-ctrl{display:flex;flex-direction:column;align-items:center;gap:1.4vh;flex:1;justify-content:center}
-.snaps{width:100%;flex:none;display:flex;flex-direction:column;gap:.8vh}
-.snaps-lbl{font-size:1.4vw;font-weight:800;color:var(--muted)}
-.snaps-lbl .zh{margin-left:.6vw}
-.snap-row{display:flex;gap:.8vw;height:12vh}
-.snap-row button{flex:1;min-width:0;padding:0;border:2px solid var(--line);border-radius:1.2vh;overflow:hidden;background:#25104A}
-.snap-row img{width:100%;height:100%;object-fit:cover;display:block}
-.snap-empty{flex:1;border:3px dashed var(--line);border-radius:1.2vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 1vw;color:var(--muted);font-size:1.35vw;font-weight:700;line-height:1.3}
-.snap-more{flex:none!important;width:5vw;font-size:1.8vw;font-weight:900;color:var(--muted)}
+.mk-ctrl{display:flex;flex-direction:column;align-items:center;gap:2vh}
 .viewer{position:absolute;top:0;right:0;bottom:0;left:0;z-index:9;background:#1A0838;display:flex;align-items:center;justify-content:center}
 .viewer img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .viewer .vbtn{position:absolute;height:9vh;min-width:9vh;border-radius:1.6vh;border:0;background:rgba(43,15,84,.85);color:#fff;font-size:3vh;font-weight:900;padding:0 2vw}
 .viewer .vprev{left:2vw;top:50%;margin-top:-4.5vh}.viewer .vnext{right:2vw;top:50%;margin-top:-4.5vh}
 .viewer .vclose{right:2vw;top:2vh}
-.viewer .vcount{position:absolute;left:2vw;bottom:2vh;font-size:2.4vh;font-weight:800;color:var(--muted)}
+.viewer .vcount{position:absolute;left:2vw;top:2vh;font-size:2.4vh;font-weight:800;color:var(--muted)}
 
 /* question picker */
 .qpick{position:absolute;top:0;right:0;bottom:0;left:0;z-index:8;background:#220B44;overflow:auto;padding:8vh 3vw 4vh;font-size:20px}
@@ -260,6 +249,16 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .qadd{display:grid;grid-template-columns:1fr 1fr 220px;gap:10px 14px;align-items:end;max-width:1300px}
 .qadd label{display:flex;flex-direction:column;gap:4px;font-size:16px;color:var(--muted);font-weight:700}
 .qadd input,.qadd select{font:inherit;font-size:20px;background:#2B0F54;color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;box-sizing:border-box}
+.pl{position:absolute;top:0;right:0;bottom:9vh;left:0;z-index:25;background:#220B44;display:flex;flex-direction:column;padding:3vh 4vw 2vh;gap:1.6vh}
+.pl .top h1{margin:0;font-size:3vw}
+.pl-list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:1vh}
+.pl-song{display:flex;align-items:center;gap:1.4vw;background:var(--panel);border:3px solid var(--line);border-radius:1.4vh;padding:1.4vh 1.6vw;text-align:left;font-size:2vw;font-weight:700}
+.pl-song .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl-song .ic{width:3vw;flex:none;color:var(--muted);font-size:1.8vw}
+.pl-song.on{border-color:var(--orange);background:#4A2560}
+.pl-song.on .ic{color:var(--orange)}
+.pl-song small{color:var(--orange);font-size:1.4vw;font-weight:800}
+.pl-hint{color:var(--muted);font-size:1.4vw;font-weight:700;margin:0}
 .bbtn.mode{border-color:var(--think);color:#BFD3FF}
 </style>
 </head>
@@ -307,10 +306,6 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
       <div class="mk-row" id="mkMins"></div>
       <div class="mk-row" id="mkBtns"></div>
     </div>
-    <div class="snaps">
-      <div class="snaps-lbl">Snapshots this lesson <span class="zh">这节课的作品照片</span></div>
-      <div class="snap-row" id="snapRow"></div>
-    </div>
   </div>
   <div class="viewer" id="viewer" hidden>
     <img id="vImg" alt="">
@@ -318,6 +313,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
     <button class="vbtn vnext" id="vNext" type="button" aria-label="Next photo">›</button>
     <button class="vbtn vclose" id="vClose" type="button">✕ Close</button>
     <div class="vcount" id="vCount"></div>
+    <div class="cap"><span>What you made</span><span class="zh">你们的作品</span></div>
   </div>
   <!-- question picker -->
   <div class="qpick" id="qpick" hidden>
@@ -346,10 +342,20 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
     <span id="playLbl">Music</span> <span class="zh">音乐</span></button>
   <button class="bbtn" id="nextBtn" type="button" aria-label="Next song">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5v14l10-7zM16 5h3v14h-3z"/></svg></button>
+  <button class="bbtn" id="plBtn" type="button" aria-label="Song list">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h11M4 12h11M4 18h7M19 5v11"/><circle cx="17" cy="17" r="2.4"/></svg>
+    Songs <span class="zh">歌单</span></button>
   <div class="song" id="song"></div>
   <div class="next" id="next" hidden><small id="nextLbl">Clean-up at 11:52 收拾</small><strong id="nextTime">0:00</strong></div>
   <button class="bbtn mode" id="modeBtn" type="button">Teacher: Making time</button>
   <button class="bbtn clean" id="cleanNowBtn" type="button">Clean up now <span class="zh">收拾</span></button>
+</div>
+
+<!-- music playlist -->
+<div class="pl" id="playlist" hidden>
+  <div class="top"><h1 class="grow">Songs <span class="zh">歌单</span></h1><button class="btn primary" id="plClose" type="button">Close 关闭</button></div>
+  <p class="pl-hint">Tap a song to play it. After it, the music carries on shuffled. 点一首歌播放。</p>
+  <div class="pl-list" id="plList"></div>
 </div>
 
 <!-- clean-up -->
@@ -431,6 +437,12 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 
   <h2>4. Photos</h2>
   <p class="hint">Photos delete themselves after 4 weeks. To remove one now, tap ✕ twice.</p>
+  <p class="hint"><b>Save photos to a USB stick:</b> plug in the stick and tap the button. They go into a new folder called <b>DREAMS photos</b> and today's date. The first time, pick the USB stick, tap <b>Use this folder</b>, then <b>Allow</b>.</p>
+  <div class="top" style="flex-wrap:wrap;margin-bottom:10px">
+    <button class="btn primary" id="expBtn" type="button">Save photos to USB stick</button>
+    <button class="btn" id="expPickBtn" type="button">Pick a different stick or folder</button>
+  </div>
+  <div class="msg" id="expMsg"></div>
   <div class="thumbs" id="thumbs"></div>
 
   <h2>5. How-to clips</h2>
@@ -641,7 +653,6 @@ function refresh(){
   lib.notes = all.filter(f => /\.txt$/i.test(f.name));
   lib.clips = all.filter(f => VIDEO_RE.test(f.name));
   renderChallenge();
-  if (typeof making !== 'undefined' && making.on) renderSnaps();
   if (!$('setup').hidden) renderSetup();
 }
 
@@ -839,7 +850,7 @@ function tick(){
 function startClean(id, end, manual){
   active = {id, end, manual};
   $('cleanNowBtn').hidden = true;
-  closeCam();
+  closeCam(); closePlaylist();
   try{ S && S.musicStop(); }catch(e){}
   updateMusic();
   pauseLoop();
@@ -886,6 +897,8 @@ function updateMusic(){
   $('nextBtn').hidden = !st.playing;
   $('song').textContent = st.playing ? '♪ ' + st.title : (st.songs ? '' : 'No music yet — add songs from a USB stick in Setup');
   $('playBtn').hidden = !st.songs && !!S;
+  $('plBtn').hidden = !st.songs && !!S;
+  if (!$('playlist').hidden) renderPlaylist();
 }
 $('playBtn').addEventListener('click', () => {
   if (!S) return;
@@ -894,6 +907,31 @@ $('playBtn').addEventListener('click', () => {
   setTimeout(updateMusic, 300);
 });
 $('nextBtn').addEventListener('click', () => { if(S){ S.musicNext(); setTimeout(updateMusic, 400); } });
+
+/* ---------- playlist: every song; tap one to play it ---------- */
+function renderPlaylist(){
+  let st = {}; if (S){ try{ st = JSON.parse(S.musicStatus()); }catch(e){} }
+  const box = $('plList'); box.replaceChildren();
+  if (!lib.music.length){ const p = document.createElement('p'); p.className = 'pl-hint'; p.textContent = 'No songs yet. Add them from a USB stick in Setup.'; box.append(p); return; }
+  lib.music.slice().sort((a, b) => a.name.localeCompare(b.name)).forEach(f => {
+    const on = st.playing && st.file === f.name;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pl-song' + (on ? ' on' : '');
+    const ic = document.createElement('span'); ic.className = 'ic'; ic.textContent = on ? '♪' : '▶';
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = f.name.replace(/\.[^.]+$/, '');
+    b.append(ic, n);
+    if (on){ const sm = document.createElement('small'); sm.textContent = 'Playing 正在播放'; b.append(sm); }
+    b.addEventListener('click', () => {
+      if (!S || typeof S.musicPlaySong !== 'function') return;
+      S.musicVolume(cfg.volume/100); S.musicPlaySong(f.name);
+      setTimeout(() => { updateMusic(); renderPlaylist(); }, 400);
+    });
+    box.append(b);
+  });
+}
+function openPlaylist(){ refresh(); $('playlist').hidden = false; renderPlaylist(); }
+function closePlaylist(){ $('playlist').hidden = true; }
+$('plBtn').addEventListener('click', openPlaylist);
+$('plClose').addEventListener('click', closePlaylist);
 
 /* ---------- snap a photo ---------- */
 let stream = null, countT = null, shotData = '';
@@ -977,6 +1015,10 @@ $('camKeep').addEventListener('click', () => {
   if (S && shotData){ try{ name = S.savePhoto(shotData); }catch(e){} }
   closeCam();
   refresh(); buildSeq();
+  if (making.on){
+    if (name){ const i = lessonPhotos().findIndex(p => p.name === name); if (i >= 0) openViewer(i, true); }
+    return;
+  }
   // show the new photo first
   if (name){ pos = Math.max(0, seq.findIndex(s => s.name === name)); }
   step();
@@ -992,7 +1034,7 @@ clk.addEventListener('pointerdown', e => { try{ clk.setPointerCapture(e.pointerI
 
 function openSetup(){ pauseLoop(); $('setup').hidden = false; renderSetup(); $('setup').scrollTop = 0; }
 $('closeSetup').addEventListener('click', () => { $('setup').hidden = true; refresh(); buildSeq(); pos = 0; resumeLoop(); });
-window.onBack = () => { if (!$('setup').hidden) $('closeSetup').click(); else if (!$('cam').hidden) closeCam(); else if (!$('viewer').hidden) $('viewer').hidden = true; else if (!$('qpick').hidden) closePicker(); };
+window.onBack = () => { if (!$('setup').hidden) $('closeSetup').click(); else if (!$('cam').hidden) closeCam(); else if (!$('playlist').hidden) closePlaylist(); else if (!$('viewer').hidden) closeViewer(); else if (!$('qpick').hidden) closePicker(); };
 
 function armX(btn, go){
   let armed = false, t = null;
@@ -1096,6 +1138,18 @@ window.onUsbDone = r => {
   refresh(); updateMusic();
 };
 window.onAppResume = () => { refresh(); updateMusic(); };
+$('expBtn').addEventListener('click', () => {
+  if (!lib.photos.length){ $('expMsg').className = 'msg err'; $('expMsg').textContent = 'No photos to save yet.'; return; }
+  $('expMsg').className = 'msg'; $('expMsg').textContent = 'Saving… keep the stick plugged in.'; S && S.exportPhotos();
+});
+$('expPickBtn').addEventListener('click', () => { $('expMsg').className = 'msg'; $('expMsg').textContent = 'Pick the USB stick, then tap Use this folder.'; S && S.chooseExportFolder(); });
+window.onExportDone = r => {
+  const m = $('expMsg');
+  if (!r || r.error){ m.className = 'msg err'; m.textContent = (r && r.error === 'cancelled') ? 'Nothing saved. Tap the button again and pick the USB stick.' : 'Could not save to the stick. Unplug it, plug it back in and try again.'; return; }
+  m.className = 'msg ok';
+  m.textContent = r.saved ? 'Saved ' + r.saved + ' photo' + (r.saved > 1 ? 's' : '') + ' in "' + r.folder + '"' + (r.skipped ? ' (' + r.skipped + ' were already there)' : '') + '. You can unplug the stick now.'
+                          : 'All photos are already on the stick in "' + r.folder + '".';
+};
 $('sheetSave').addEventListener('click', () => {
   const v = $('sheetUrl').value.trim();
   if (v && !/^https:\/\//i.test(v)){ sheetStatus('The link should start with https://', 'err'); return; }
@@ -1169,13 +1223,13 @@ function enterMaking(){
   touch();
   pauseLoop();
   $('make').hidden = false;
-  renderMaking(); renderMakeControls(); renderSnaps(); makeTick();
+  renderMaking(); renderMakeControls(); makeTick();
   modeLabel();
 }
 function exitMaking(){
   if (making.state === 'run') musicOff();
   making.on = false; making.state = 'idle'; making.warned = false; saveMaking();
-  $('make').hidden = true; $('qpick').hidden = true; $('viewer').hidden = true;
+  $('make').hidden = true; $('qpick').hidden = true; closeViewer();
   modeLabel();
   tick();
   refresh(); buildSeq(); pos = 0; resumeLoop();
@@ -1279,26 +1333,13 @@ function makeTick(){
   else { msg.className = 'mk-msg'; msg.textContent = ''; }
 }
 
-/* snapshots: photos taken with "Snap your build" since Making time started, newest first.
-   Tap one to show it full screen for the class to talk about. (They also join the recess slideshow, like all photos.) */
+/* snapshots: a photo kept during Making time shows full screen for 8 seconds, then the lesson screen comes back.
+   The teacher can flip through this lesson's photos with ‹ › (that stops the auto-close). Photos also join the recess slideshow. */
 function lessonPhotos(){ const t = (making.since || 0) - 60000; return (lib.photos || []).filter(p => (p.time || 0) >= t); }
-function renderSnaps(){
-  const row = $('snapRow'); row.replaceChildren();
-  const ps = lessonPhotos(), show = ps.length > 4 ? 3 : 4;
-  if (!ps.length){
-    const e = document.createElement('div'); e.className = 'snap-empty';
-    e.textContent = 'Tap "Snap your build" to share your project. 点“拍作品”分享你的作品。';
-    row.append(e); return;
-  }
-  ps.slice(0, show).forEach((p, i) => {
-    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Show photo');
-    const im = document.createElement('img'); im.src = photoUrl(p.name); im.alt = ''; b.append(im);
-    b.addEventListener('click', () => openViewer(i)); row.append(b);
-  });
-  if (ps.length > show){ const m = document.createElement('button'); m.type = 'button'; m.className = 'snap-more'; m.textContent = '+' + (ps.length - show); m.addEventListener('click', () => openViewer(show)); row.append(m); }
-}
+let viewerT = null;
+function closeViewer(){ clearTimeout(viewerT); $('viewer').hidden = true; }
 let vPos = 0;
-function openViewer(i){ vPos = i; $('viewer').hidden = false; showViewer(); }
+function openViewer(i, autoClose){ vPos = i; $('viewer').hidden = false; showViewer(); clearTimeout(viewerT); if (autoClose) viewerT = setTimeout(closeViewer, 8000); }
 function showViewer(){
   const ps = lessonPhotos(); if (!ps.length){ $('viewer').hidden = true; return; }
   vPos = (vPos + ps.length) % ps.length;
@@ -1306,9 +1347,9 @@ function showViewer(){
   $('vCount').textContent = (vPos + 1) + ' / ' + ps.length;
   $('vPrev').hidden = $('vNext').hidden = ps.length < 2;
 }
-$('vPrev').addEventListener('click', () => { vPos--; showViewer(); });
-$('vNext').addEventListener('click', () => { vPos++; showViewer(); });
-$('vClose').addEventListener('click', () => { $('viewer').hidden = true; });
+$('vPrev').addEventListener('click', () => { clearTimeout(viewerT); vPos--; showViewer(); });
+$('vNext').addEventListener('click', () => { clearTimeout(viewerT); vPos++; showViewer(); });
+$('vClose').addEventListener('click', closeViewer);
 
 /* question picker */
 function openPicker(){ $('qpick').hidden = false; $('qpick').scrollTop = 0; renderPicker(); }

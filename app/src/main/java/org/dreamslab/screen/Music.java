@@ -39,6 +39,19 @@ final class Music {
         if (player == null) next();
     }
 
+    /** Plays one song now; after it, the rest follow shuffled. */
+    synchronized void playSong(String name) {
+        File f = Library.file(ctx, "music", name);
+        if (f == null) return;
+        refill();
+        for (int i = 0; i < queue.size(); i++) {
+            if (queue.get(i).getName().equals(f.getName())) { queue.remove(i); break; }
+        }
+        queue.add(0, f);
+        index = -1;
+        next();
+    }
+
     synchronized void pause() {
         if (player != null && playing) {
             player.pause();
@@ -92,11 +105,13 @@ final class Music {
             JSONObject o = new JSONObject();
             o.put("playing", playing);
             o.put("volume", volume);
-            String title = "";
+            String title = "", file = "";
             if (player != null && index >= 0 && index < queue.size()) {
-                title = queue.get(index).getName().replaceFirst("\\.[^.]+$", "");
+                file = queue.get(index).getName();
+                title = file.replaceFirst("\\.[^.]+$", "");
             }
             o.put("title", title);
+            o.put("file", file);
             File[] fs = Library.dir(ctx, "music").listFiles();
             int count = 0;
             if (fs != null) for (File f : fs) if (f.isFile() && !f.getName().startsWith(".")) count++;

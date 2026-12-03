@@ -144,6 +144,64 @@ final class Library {
         return "application/octet-stream";
     }
 
+    /**
+     * Saves every photo into a folder "DREAMS photos <date>" inside the chosen USB folder.
+     * Photos already in that folder (same name) are skipped. Returns {saved, skipped, folder} or {error}.
+     */
+    static String exportPhotos(Context ctx, Uri tree) {
+        ContentResolver cr = ctx.getContentResolver();
+        try {
+            String folder = "DREAMS photos " + new java.text.SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(new java.util.Date());
+            String rootId = DocumentsContract.getTreeDocumentId(tree);
+            Uri root = DocumentsContract.buildDocumentUriUsingTree(tree, rootId);
+            // reuse today's folder if it is already there
+            String dirId = null;
+            java.util.Set<String> have = new java.util.HashSet<>();
+            try (Cursor c = cr.query(DocumentsContract.buildChildDocumentsUriUsingTree(tree, rootId), new String[]{
+                    DocumentsContract.Document.COLUMN_DOCUMENT_ID, DocumentsContract.Document.COLUMN_DISPLAY_NAME,
+                    DocumentsContract.Document.COLUMN_MIME_TYPE}, null, null, null)) {
+                if (c == null) return "{\"error\":\"read\"}";
+                while (c.moveToNext()) {
+                    if (folder.equals(c.getString(1)) && DocumentsContract.Document.MIME_TYPE_DIR.equals(c.getString(2))) dirId = c.getString(0);
+                }
+            }
+            Uri outDir;
+            if (dirId != null) {
+                outDir = DocumentsContract.buildDocumentUriUsingTree(tree, dirId);
+                try (Cursor c = cr.query(DocumentsContract.buildChildDocumentsUriUsingTree(tree, dirId), new String[]{
+                        DocumentsContract.Document.COLUMN_DISPLAY_NAME}, null, null, null)) {
+                    if (c != null) while (c.moveToNext()) have.add(c.getString(0));
+                }
+            } else {
+                outDir = DocumentsContract.createDocument(cr, root, DocumentsContract.Document.MIME_TYPE_DIR, folder);
+                if (outDir == null) return "{\"error\":\"write\"}";
+            }
+            int saved = 0, skipped = 0;
+            File[] fs = dir(ctx, "photos").listFiles();
+            if (fs == null) fs = new File[0];
+            for (File f : fs) {
+                if (!f.isFile() || f.getName().startsWith(".")) continue;
+                if (have.contains(f.getName())) { skipped++; continue; }
+                Uri out = DocumentsContract.createDocument(cr, outDir, mimeFor(f.getName()), f.getName());
+                if (out == null) return "{\"error\":\"write\"}";
+                try (InputStream in = new java.io.FileInputStream(f); OutputStream os = cr.openOutputStream(out)) {
+                    if (os == null) return "{\"error\":\"write\"}";
+                    byte[] buf = new byte[256 * 1024];
+                    int n;
+                    while ((n = in.read(buf)) > 0) os.write(buf, 0, n);
+                }
+                saved++;
+            }
+            JSONObject o = new JSONObject();
+            o.put("saved", saved);
+            o.put("skipped", skipped);
+            o.put("folder", folder);
+            return o.toString();
+        } catch (Exception e) {
+            return "{\"error\":\"write\"}";
+        }
+    }
+
     /** Result of copying from a USB folder. */
     static final class CopyResult {
         int photos, clips, music, skipped;
