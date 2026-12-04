@@ -259,6 +259,9 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .pl-song.on .ic{color:var(--orange)}
 .pl-song small{color:var(--orange);font-size:1.4vw;font-weight:800}
 .pl-hint{color:var(--muted);font-size:1.4vw;font-weight:700;margin:0}
+#plBtn{padding:0 1.2vw}
+#plBtn svg{width:2.6vw;height:2.6vw}
+.bar .song{font-size:2vw}
 .bbtn.mode{border-color:var(--think);color:#BFD3FF}
 </style>
 </head>
@@ -338,22 +341,22 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
     Snap your build <span class="zh">拍作品</span></button>
   <button class="bbtn" id="playBtn" type="button" aria-label="Play or pause music">
     <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>
-    <span id="playLbl">Music</span> <span class="zh">音乐</span></button>
+    <span id="playLbl">Music</span></button>
   <button class="bbtn" id="nextBtn" type="button" aria-label="Next song">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5v14l10-7zM16 5h3v14h-3z"/></svg></button>
   <button class="bbtn" id="plBtn" type="button" aria-label="Song list">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h11M4 12h11M4 18h7M19 5v11"/><circle cx="17" cy="17" r="2.4"/></svg>
-    Songs <span class="zh">歌单</span></button>
+    </button>
   <div class="song" id="song"></div>
   <div class="next" id="next" hidden><small id="nextLbl">Clean-up at 11:52 收拾</small><strong id="nextTime">0:00</strong></div>
-  <button class="bbtn mode" id="modeBtn" type="button">Teacher: Making time</button>
-  <button class="bbtn clean" id="cleanNowBtn" type="button">Clean up now <span class="zh">收拾</span></button>
+  <button class="bbtn mode" id="modeBtn" type="button">Lesson screen</button>
+  <button class="bbtn clean" id="cleanNowBtn" type="button">Clean up now</button>
 </div>
 
 <!-- music playlist -->
 <div class="pl" id="playlist" hidden>
-  <div class="top"><h1 class="grow">Songs <span class="zh">歌单</span></h1><button class="btn primary" id="plClose" type="button">Close 关闭</button></div>
-  <p class="pl-hint">Tap a song to play it. After it, the music carries on shuffled. 点一首歌播放。</p>
+  <div class="top"><h1 class="grow">Songs</h1><button class="btn primary" id="plClose" type="button">Close</button></div>
+  <p class="pl-hint">Tap a song to play it. After it, the music carries on shuffled.</p>
   <div class="pl-list" id="plList"></div>
 </div>
 
@@ -368,12 +371,12 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
     <div class="step"><em>4</em><b>Sweep the table</b><span>用刷子扫干净桌子</span></div>
   </div>
   <div class="lineup"><span class="l">Line up in<span class="zh">排队倒计时</span></span><strong id="lineTime">8:00</strong></div>
-  <button class="skip" id="skipBtn" type="button">Teacher: hide 隐藏</button>
+  <button class="skip" id="skipBtn" type="button">Teacher: hide</button>
 </div>
 <div class="layer clean lineup-now" id="lineNow" hidden>
   <h2>Line up now!</h2>
   <div class="zh2">现在排队！</div>
-  <button class="skip" id="lineOkBtn" type="button">Teacher: hide 隐藏</button>
+  <button class="skip" id="lineOkBtn" type="button">Teacher: hide</button>
 </div>
 
 <!-- snap -->
@@ -918,7 +921,7 @@ function renderPlaylist(){
     const ic = document.createElement('span'); ic.className = 'ic'; ic.textContent = on ? '♪' : '▶';
     const n = document.createElement('span'); n.className = 'n'; n.textContent = f.name.replace(/\.[^.]+$/, '');
     b.append(ic, n);
-    if (on){ const sm = document.createElement('small'); sm.textContent = 'Playing 正在播放'; b.append(sm); }
+    if (on){ const sm = document.createElement('small'); sm.textContent = 'Playing'; b.append(sm); }
     b.addEventListener('click', () => {
       if (!S || typeof S.musicPlaySong !== 'function') return;
       S.musicVolume(cfg.volume/100); S.musicPlaySong(f.name);
@@ -1170,7 +1173,7 @@ $('addBtn').addEventListener('click', () => {
 
 /* ---------- Making time (lessons) ----------
    A second screen for the making part of a lesson: today's question, the lab's Think · Make · Improve loop,
-   and a timer that starts and stops the music. Start it from the bottom bar ("Teacher: Making time").
+   and a timer that starts and stops the music. Start it from the bottom bar ("Lesson screen").
    It goes back to the recess screen by itself after the class lines up, after 90 minutes with no timer running, or the next day. */
 const STEPS = [
   {en:'Think',   zh:'想一想', words:'ask · imagine · plan',    wordsZh:'提问 · 想象 · 计划'},
@@ -1222,8 +1225,9 @@ function enterMaking(){
   touch();
   pauseLoop();
   $('make').hidden = false;
-  renderMaking(); renderMakeControls(); makeTick();
+  renderMaking(); renderMakeControls();
   modeLabel();
+  tick();
 }
 function exitMaking(){
   if (making.state === 'run') musicOff();
@@ -1234,7 +1238,7 @@ function exitMaking(){
   refresh(); buildSeq(); pos = 0; resumeLoop();
 }
 function modeLabel(){
-  $('modeBtn').textContent = making.on ? 'Teacher: Recess' : 'Teacher: Making time';
+  $('modeBtn').textContent = making.on ? 'Recess screen' : 'Lesson screen';
 }
 $('modeBtn').addEventListener('click', () => { if (making.on) exitMaking(); else enterMaking(); });
 
@@ -1328,7 +1332,6 @@ function makeTick(){
   if (st === 'done'){ msg.className = 'mk-msg done'; msg.innerHTML = "Time's up! Stop and look.<span class=\"zh\">时间到！停一停，看一看。</span>"; }
   else if (st === 'pause'){ msg.className = 'mk-msg pause'; msg.innerHTML = 'Freeze! Eyes on the screen.<span class="zh">停！请看屏幕。</span>'; }
   else if (warn){ msg.className = 'mk-msg warn'; msg.innerHTML = (sec > 60 ? '2 minutes left. Finish up!' : 'Almost time!') + '<span class="zh">' + (sec > 60 ? '还剩2分钟，快完成吧！' : '马上到时间！') + '</span>'; }
-  else if (st === 'idle'){ msg.className = 'mk-msg'; msg.innerHTML = '<span style="font-size:.7em;color:var(--muted)">Teacher: pick the minutes, then Start</span>'; }
   else { msg.className = 'mk-msg'; msg.textContent = ''; }
 }
 

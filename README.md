@@ -65,17 +65,17 @@ Change these in Setup any time.
 
 **Save photos to a USB stick:** plug in the stick → Setup → **4. Photos** → **Save photos to USB stick**. They go in a folder called `DREAMS photos <date>`. The first time, pick the stick, tap **Use this folder**, then **Allow**. Photos already saved there are skipped, so tapping it again only adds new ones.
 
-**Songs:** tap **Songs 歌单** on the bottom bar to see every song. Tap one to play it; after it, the music carries on shuffled.
+**Songs:** tap the **songs button** (the list-and-note icon) on the bottom bar to see every song. Tap one to play it; after it, the music carries on shuffled.
 
-**Clean-up screen when the room is empty** (for example, a grade 2 day with no grade 2s): tap **Teacher: hide 隐藏** in the bottom corner. It comes back tomorrow.
+**Clean-up screen when the room is empty** (for example, a grade 2 day with no grade 2s): tap **Teacher: hide** in the bottom corner. It comes back tomorrow.
 
-**Clean up early:** tap **Clean up now 收拾** on the bottom bar (6-minute countdown).
+**Clean up early:** tap **Clean up now** on the bottom bar (6-minute countdown).
 
 ### Making time (lessons)
 
 A second screen for the making part of a lesson. It shows **today's question**, the lab's **Think · Make · Improve** loop (想一想 · 做一做 · 改一改) and a **timer**. The bottom bar stays: Snap, Music and Clean up still work.
 
-1. Tap **Teacher: Making time** on the bottom bar.
+1. Tap **Lesson screen** on the bottom bar.
 2. **Question:** tap the question → tap a question. The Chinese is already written. Picking a question also lights up its step on the loop.
 3. **Step:** tap Think, Make or Improve to move "We are here".
 4. **Timer:** tap the minutes (5–40), then **Start**. The music starts with the timer.
@@ -84,7 +84,7 @@ A second screen for the making part of a lesson. It shows **today's question**, 
    - At 2 minutes left the screen turns orange and chimes once.
    - At 0 it chimes, the music stops and it shows "Time's up!", with **+5 min** or **Clean up** (the usual 6-minute clean-up and line-up).
 5. **Photos:** students tap **Snap your build 拍作品** as usual. When they keep a photo, it shows full screen for 8 seconds, then the lesson screen comes back. Tap ‹ › to look through this lesson's photos (it then stays open until **✕ Close**). Photos also join the recess slideshow.
-6. **Back to recess:** tap **Teacher: Recess**. It also goes back by itself after the class lines up, after 90 minutes with no timer running, or the next morning.
+6. **Back to recess:** tap **Recess screen**. It also goes back by itself after the class lines up, after 90 minutes with no timer running, or the next morning.
 
 **Add your own question:** in the question list, scroll down to **Add your own question** → English (Chinese optional) → pick its step → **Add question**. It's only on that screen. Remove it with ✕ (tap twice). To add a question for every screen, add it to the `QUESTIONS` list in `index.html`.
 
