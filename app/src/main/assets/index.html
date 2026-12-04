@@ -1345,7 +1345,7 @@ function makeTick(){
   const left = remaining(), sec = Math.ceil(left/1000), st = making.state;
   if (st === 'run' && !making.warned && left <= 2*60000){ making.warned = true; saveMaking(); chime(1); }
   $('mkTime').textContent = fmt(sec);
-  $('mkTSub').textContent = st === 'idle' ? 'minutes' : st === 'done' ? '' : 'left 剩余';
+  $('mkTSub').textContent = st === 'idle' ? 'minutes' : '';
   const frac = st === 'idle' ? 1 : (making.total ? Math.min(1, left / making.total) : 0);
   const fg = $('ringFg'); fg.style.strokeDasharray = RING_LEN; fg.style.strokeDashoffset = RING_LEN * (1 - frac);
   const warn = st === 'run' && left <= 2*60000;
