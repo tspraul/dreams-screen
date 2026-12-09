@@ -107,7 +107,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 /* snap */
 .cam{background:#000;gap:0;padding:0}
 .cam video,.cam img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:contain;background:#000}
-.cam video{transform:scaleX(-1)}
+.cam video{transform:scaleX(-1)}  /* zoom and aim are added by camLook() */
 .cam .count{position:relative;z-index:2;font-size:22vw;font-weight:900;color:#fff;text-shadow:0 0 4vh rgba(0,0,0,.6)}
 .cam .hintc{position:absolute;top:3vh;left:0;right:0;z-index:2;font-size:2.6vw;font-weight:800;text-shadow:0 0 2vh #000}
 .cam .hintc .zh{margin-left:1vw}
@@ -159,6 +159,19 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .th img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;background:var(--panel)}
 .x{position:absolute;top:6px;right:6px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.7);font-size:22px;font-weight:800}
 .x.armed{background:var(--red)}
+.th.pick{cursor:pointer}
+.th.pick img{opacity:.85}
+.th .chk{position:absolute;top:6px;left:6px;width:40px;height:40px;border-radius:50%;border:3px solid #fff;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#fff}
+.th.sel img{outline:5px solid var(--red);outline-offset:-5px;opacity:1}
+.th.sel .chk{background:var(--red);border-color:var(--red)}
+.btn.danger{background:var(--red);color:#fff;border-color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.chips button{font:inherit;font-size:18px;font-weight:800;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:#2B0F54;color:var(--ink)}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.camtest{position:relative;width:min(640px,100%);aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;margin:6px 0 10px}
+.camtest video{width:100%;height:100%;object-fit:contain;display:block}
+.camtest .frame{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:15px;font-weight:700;color:#fff;text-shadow:0 0 6px #000}
+.viewer .vdel{top:2vh;right:16vw;font-size:2.2vh}
 .files{display:flex;flex-direction:column;gap:8px}
 .file{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:10px;padding:10px 14px}
 .file .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -338,6 +351,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
     <button class="vbtn vprev" id="vPrev" type="button" aria-label="Previous photo">‹</button>
     <button class="vbtn vnext" id="vNext" type="button" aria-label="Next photo">›</button>
     <button class="vbtn vclose" id="vClose" type="button">✕ Close</button>
+    <button class="vbtn vdel" id="vDel" type="button">Delete photo</button>
     <div class="cap"><span>What you made</span><span class="zh">你们的作品</span><span class="tag" id="vCount"></span></div>
   </div>
   <!-- question picker -->
@@ -461,14 +475,31 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   <div class="msg" id="usbMsg"></div>
 
   <h2>4. Photos</h2>
-  <p class="hint">Photos delete themselves after 4 weeks. To remove one now, tap ✕ twice.</p>
+  <p class="hint">Photos delete themselves after 4 weeks. To remove one now, tap ✕ twice. To remove several, tap <b>Choose photos to delete</b>, tap the photos, then <b>Delete</b>.</p>
   <p class="hint"><b>Save photos to a USB stick:</b> plug in the stick and tap the button. They go into a new folder called <b>DREAMS photos</b> and today's date. The first time, pick the USB stick, tap <b>Use this folder</b>, then <b>Allow</b>.</p>
   <div class="top" style="flex-wrap:wrap;margin-bottom:10px">
     <button class="btn primary" id="expBtn" type="button">Save photos to USB stick</button>
     <button class="btn" id="expPickBtn" type="button">Pick a different stick or folder</button>
   </div>
   <div class="msg" id="expMsg"></div>
+  <div class="top" style="flex-wrap:wrap;margin:14px 0 10px">
+    <button class="btn" id="selBtn" type="button">Choose photos to delete</button>
+    <span id="selTools" hidden style="display:contents">
+      <button class="btn" id="selAll" type="button">Select all</button>
+      <button class="btn danger" id="selDel" type="button">Delete</button>
+      <button class="btn" id="selCancel" type="button">Cancel</button>
+    </span>
+    <span class="msg" id="selMsg"></span>
+  </div>
   <div class="thumbs" id="thumbs"></div>
+
+  <h3 style="margin:26px 0 4px;font-size:22px">Camera: point it lower</h3>
+  <p class="hint">The screen's camera sits high. <b>Zoom</b> in and <b>aim</b> at the lower part of its view so builds held at chest height fill the photo. Tap <b>Show camera</b> to check, then stand where a student would.</p>
+  <div class="hint" style="margin:0">Zoom</div><div class="chips" id="camZoomChips"></div>
+  <div class="hint" style="margin:0">Aim</div><div class="chips" id="camAimChips"></div>
+  <div id="camPickWrap" hidden><div class="hint" style="margin:0">Camera (if a USB camera is plugged in)</div><div class="chips" id="camPickChips"></div></div>
+  <button class="btn" id="camTestBtn" type="button">Show camera</button>
+  <div class="camtest" id="camTest" hidden><video id="camTestVid" playsinline muted autoplay></video><div class="frame">This is what the photo will show</div></div>
 
   <h2>5. How-to clips</h2>
   <p class="hint">Silent videos, 15 to 60 seconds. One plays after each round of photos. Tap ✕ twice to remove.</p>
@@ -655,7 +686,7 @@ const DEFAULTS = {
     {id:'g2',  label:'Grade 2',   start:'11:52', end:'11:56', on:true},
     {id:'g35', label:'Grades 3–5', start:'12:23', end:'12:26', on:true}
   ],
-  photoSec:8, challengeSec:20, volume:50, skipped:{}, ideaPicks:{}, custom:[], sheetUrl:'', myQuestions:[], v:4
+  photoSec:8, challengeSec:20, volume:50, skipped:{}, ideaPicks:{}, custom:[], sheetUrl:'', myQuestions:[], camZoom:1, camAim:0.5, camId:'', v:4
 };
 let cfg = load();
 function load(){
@@ -975,15 +1006,33 @@ async function openCam(){
 /* Some panel cameras stop sending frames after a few seconds.
    Watch the picture and restart the camera if it stops moving. */
 let watchT = null, lastT = -1, still = 0, restarts = 0, frames = 0;
+/* Zoom and aim (Setup → Photos → Camera): the panel camera sits high, so we zoom in on the lower part of its view.
+   The same crop is used for the live picture and the saved photo. */
+function camConstraints(){
+  const dev = cfg.camId ? {deviceId:{exact:cfg.camId}} : {};
+  const big = (cfg.camZoom||1) > 1;   // zooming needs more pixels to stay sharp
+  return [
+    {video:Object.assign({width:{ideal: big ? 1920 : 1280}, height:{ideal: big ? 1080 : 720}, frameRate:{ideal:15, max:30}}, dev), audio:false},
+    {video:Object.assign({width:{ideal:1280}, height:{ideal:720}}, dev), audio:false},
+    {video:true, audio:false}
+  ];
+}
+async function openStream(){
+  let err = null;
+  for (const c of camConstraints()){
+    try{ return await navigator.mediaDevices.getUserMedia(c); }catch(e){ err = e; }
+  }
+  throw err || new Error('no camera');
+}
+function camLook(v){
+  const z = cfg.camZoom || 1, a = cfg.camAim == null ? 0.5 : cfg.camAim;
+  v.style.transformOrigin = '50% ' + (a*100) + '%';
+  v.style.transform = 'scaleX(-1) scale(' + z + ')';
+}
 async function startStream(){
   if (stream){ stream.getTracks().forEach(t => t.stop()); stream = null; }
-  const tries = [{video:{width:{ideal:1280}, height:{ideal:720}, frameRate:{ideal:15, max:30}}, audio:false}, {video:true, audio:false}];
-  let err = null;
-  for (const c of tries){
-    try{ stream = await navigator.mediaDevices.getUserMedia(c); break; }catch(e){ err = e; }
-  }
-  if (!stream) throw err || new Error('no camera');
-  const v = $('camVid'); v.srcObject = stream;
+  stream = await openStream();
+  const v = $('camVid'); camLook(v); v.srcObject = stream;
   const p = v.play(); if (p && p.catch) p.catch(()=>{});
   stream.getVideoTracks().forEach(t => { t.onended = () => { if (!$('cam').hidden) restartCam(); }; });
   // count real frames (the video clock can keep running on a frozen camera)
@@ -1028,8 +1077,10 @@ $('camTake').addEventListener('click', () => {
     if (n > 0){ $('camCount').textContent = n; return; }
     clearInterval(countT); countT = null; $('camCount').textContent = '';
     const v = $('camVid'), w = v.videoWidth || 1280, h = v.videoHeight || 720;
-    const c = document.createElement('canvas'); c.width = w; c.height = h;
-    const g = c.getContext('2d'); g.translate(w,0); g.scale(-1,1); g.drawImage(v,0,0,w,h);   // save it the way kids saw it on screen
+    const z = cfg.camZoom || 1, a = cfg.camAim == null ? 0.5 : cfg.camAim;
+    const sw = Math.round(w / z), sh = Math.round(h / z), sx = Math.round((w - sw) / 2), sy = Math.round((h - sh) * a);
+    const c = document.createElement('canvas'); c.width = sw; c.height = sh;
+    const g = c.getContext('2d'); g.translate(sw,0); g.scale(-1,1); g.drawImage(v, sx, sy, sw, sh, 0, 0, sw, sh);   // the part kids saw, mirrored as on screen
     shotData = c.toDataURL('image/jpeg', 0.85);
     $('camShot').src = shotData; $('camShot').hidden = false; $('camVid').hidden = true; $('camRowShot').hidden = false;
   }, 1000);
@@ -1049,6 +1100,87 @@ $('camKeep').addEventListener('click', () => {
   step();
 });
 
+/* ---------- Setup: camera zoom / aim / which camera ---------- */
+const CAM_ZOOMS = [[1,'None'],[1.25,'1.25×'],[1.5,'1.5×'],[1.75,'1.75×'],[2,'2×']];
+const CAM_AIMS = [[0.5,'Middle'],[0.75,'Lower'],[1,'Bottom']];
+let testStream = null;
+function chipRow(box, items, cur, onPick){
+  box.replaceChildren();
+  items.forEach(([val, label]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (val === cur) b.className = 'on';
+    b.addEventListener('click', () => onPick(val)); box.append(b);
+  });
+}
+async function renderCamSetup(){
+  chipRow($('camZoomChips'), CAM_ZOOMS, cfg.camZoom || 1, v => { const was = (cfg.camZoom||1) > 1; cfg.camZoom = v; save(); renderCamSetup(); if (testStream && was !== (v > 1)) restartTest(); });
+  chipRow($('camAimChips'), CAM_AIMS, cfg.camAim == null ? 0.5 : cfg.camAim, v => { cfg.camAim = v; save(); renderCamSetup(); });
+  $('camAimChips').style.opacity = (cfg.camZoom||1) > 1 ? 1 : .45;   // aim only matters when zoomed in
+  camLook($('camTestVid'));
+  try{
+    const cams = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput');
+    $('camPickWrap').hidden = cams.length < 2;
+    if (cams.length > 1){
+      const items = [['', 'Screen camera (default)']].concat(cams.map((d, i) => [d.deviceId, d.label || ('Camera ' + (i+1))]));
+      chipRow($('camPickChips'), items, cfg.camId || '', v => { cfg.camId = v; save(); renderCamSetup(); if (testStream) restartTest(); });
+    }
+  }catch(e){ $('camPickWrap').hidden = true; }
+}
+async function restartTest(){ stopTest(); await startTest(); }
+async function startTest(){
+  try{
+    testStream = await openStream();
+    const v = $('camTestVid'); camLook(v); v.srcObject = testStream; const p = v.play(); if (p && p.catch) p.catch(()=>{});
+    $('camTest').hidden = false; $('camTestBtn').textContent = 'Hide camera';
+    renderCamSetup();   // camera names show once the camera is allowed
+  }catch(e){ $('camTestBtn').textContent = 'Camera not available'; }
+}
+function stopTest(){
+  if (testStream){ testStream.getTracks().forEach(t => t.stop()); testStream = null; }
+  $('camTestVid').srcObject = null; $('camTest').hidden = true; $('camTestBtn').textContent = 'Show camera';
+}
+$('camTestBtn').addEventListener('click', () => { if (testStream) stopTest(); else startTest(); });
+
+/* ---------- Setup: choose photos to delete ---------- */
+let photoSel = null;   // a Set of names while choosing, otherwise null
+let delArmed = false, delT = null;
+function selUpdate(){
+  const n = photoSel ? photoSel.size : 0;
+  $('selBtn').hidden = !!photoSel; $('selTools').hidden = !photoSel;
+  $('selTools').style.display = photoSel ? 'contents' : 'none';
+  delArmed = false; clearTimeout(delT);
+  $('selDel').textContent = n ? 'Delete ' + n + ' photo' + (n > 1 ? 's' : '') : 'Delete';
+  $('selDel').disabled = !n;
+  $('selMsg').textContent = photoSel ? (n ? '' : 'Tap the photos to delete.') : '';
+  $('selMsg').className = 'msg';
+}
+$('selBtn').addEventListener('click', () => { photoSel = new Set(); renderSetup(); });
+$('selCancel').addEventListener('click', () => { photoSel = null; renderSetup(); });
+$('selAll').addEventListener('click', () => { photoSel = new Set(lib.photos.map(p => p.name)); renderSetup(); });
+$('selDel').addEventListener('click', () => {
+  if (!photoSel || !photoSel.size) return;
+  if (!delArmed){
+    delArmed = true; $('selDel').textContent = 'Tap again to delete ' + photoSel.size;
+    delT = setTimeout(selUpdate, 4000); return;
+  }
+  const n = photoSel.size;
+  photoSel.forEach(name => { try{ S && S.remove('photos', name); }catch(e){} });
+  photoSel = null; refresh();
+  $('selMsg').className = 'msg ok'; $('selMsg').textContent = 'Deleted ' + n + ' photo' + (n > 1 ? 's' : '') + '.';
+});
+
+/* lesson-screen viewer: delete the photo on screen (tap twice) */
+let vDelArmed = false, vDelT = null;
+function vDelReset(){ vDelArmed = false; clearTimeout(vDelT); $('vDel').textContent = 'Delete photo'; $('vDel').style.background = ''; }
+$('vDel').addEventListener('click', () => {
+  clearTimeout(viewerT);
+  if (!vDelArmed){ vDelArmed = true; $('vDel').textContent = 'Tap again to delete'; $('vDel').style.background = 'var(--red)'; vDelT = setTimeout(vDelReset, 3000); return; }
+  vDelReset();
+  const ps = lessonPhotos(), p = ps[vPos];
+  if (p){ try{ S && S.remove('photos', p.name); }catch(e){} }
+  refresh(); buildSeq();
+  if (!lessonPhotos().length) closeViewer(); else showViewer();
+});
+
 /* ---------- setup (hold the clock for 3 seconds) ---------- */
 const clk = $('clock');
 let clkT = null;
@@ -1057,8 +1189,8 @@ clk.addEventListener('contextmenu', e => e.preventDefault());
 clk.addEventListener('pointerdown', e => { try{ clk.setPointerCapture(e.pointerId); }catch(x){} clkT = setTimeout(openSetup, 3000); });
 ['pointerup','pointercancel','lostpointercapture'].forEach(ev => clk.addEventListener(ev, () => clearTimeout(clkT)));
 
-function openSetup(){ pauseLoop(); $('setup').hidden = false; renderSetup(); $('setup').scrollTop = 0; }
-$('closeSetup').addEventListener('click', () => { $('setup').hidden = true; refresh(); buildSeq(); pos = 0; resumeLoop(); });
+function openSetup(){ pauseLoop(); $('setup').hidden = false; renderSetup(); renderCamSetup(); $('setup').scrollTop = 0; }
+$('closeSetup').addEventListener('click', () => { stopTest(); photoSel = null; $('setup').hidden = true; refresh(); buildSeq(); pos = 0; resumeLoop(); });
 window.onBack = () => { if (!$('setup').hidden) $('closeSetup').click(); else if (!$('cam').hidden) closeCam(); else if (!$('playlist').hidden) closePlaylist(); else if (!$('viewer').hidden) closeViewer(); else if (!$('qpick').hidden) closePicker(); };
 
 function armX(btn, go){
@@ -1122,13 +1254,25 @@ function renderSetup(){
   // photos
   const th = $('thumbs'); th.replaceChildren();
   if (!lib.photos.length){ const p=document.createElement('p'); p.className='hint'; p.textContent='No photos yet.'; th.append(p); }
+  if (photoSel) photoSel.forEach(n => { if (!lib.photos.some(p => p.name === n)) photoSel.delete(n); });
   lib.photos.forEach(p => {
     const d=document.createElement('div'); d.className='th';
-    const im=document.createElement('img'); im.src=photoUrl(p.name); im.alt='';
-    const x=document.createElement('button'); x.type='button'; x.className='x'; x.textContent='✕'; x.setAttribute('aria-label','Remove photo');
-    armX(x, () => { S && S.remove('photos', p.name); refresh(); });
-    d.append(im,x); th.append(d);
+    const im=document.createElement('img'); im.src=photoUrl(p.name); im.alt=''; im.loading='lazy';
+    if (photoSel){
+      const on = photoSel.has(p.name);
+      d.className = 'th pick' + (on ? ' sel' : '');
+      const c = document.createElement('div'); c.className = 'chk'; c.textContent = on ? '✓' : '';
+      d.addEventListener('click', () => { if (photoSel.has(p.name)) photoSel.delete(p.name); else photoSel.add(p.name); renderSetup(); });
+      d.append(im, c);
+    } else {
+      const x=document.createElement('button'); x.type='button'; x.className='x'; x.textContent='✕'; x.setAttribute('aria-label','Remove photo');
+      armX(x, () => { S && S.remove('photos', p.name); refresh(); });
+      d.append(im,x);
+    }
+    th.append(d);
   });
+  selUpdate();
+  $('selBtn').hidden = $('selBtn').hidden || !lib.photos.length;
   // clips + music
   [['clipList','clips','No clips yet.'],['musicList','music','No songs yet.']].forEach(([el,kind,empty]) => {
     const box=$(el); box.replaceChildren();
@@ -1366,6 +1510,7 @@ function closeViewer(){ clearTimeout(viewerT); $('viewer').hidden = true; }
 let vPos = 0;
 function openViewer(i, autoClose){ vPos = i; $('viewer').hidden = false; showViewer(); clearTimeout(viewerT); if (autoClose) viewerT = setTimeout(closeViewer, 8000); }
 function showViewer(){
+  if (typeof vDelReset === 'function' && vDelArmed) vDelReset();
   const ps = lessonPhotos(); if (!ps.length){ $('viewer').hidden = true; return; }
   vPos = (vPos + ps.length) % ps.length;
   $('vImg').src = photoUrl(ps[vPos].name);

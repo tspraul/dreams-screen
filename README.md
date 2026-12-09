@@ -63,6 +63,10 @@ Change these in Setup any time.
 
 **Remove something:** Setup → find it → tap **✕** twice.
 
+**Delete several photos:** Setup → **4. Photos** → **Choose photos to delete** → tap the photos (or **Select all**) → **Delete** → tap it again to confirm. On the lesson screen, **Delete photo** (tap twice) removes the photo on screen.
+
+**Camera too high?** Setup → **4. Photos** → **Camera: point it lower**. Pick a **Zoom** (try 1.5×) and **Aim** (Lower or Bottom), tap **Show camera** and stand where a student would. Photos then show only that part of the camera's view. If a USB camera is plugged in, you can choose it there too.
+
 **Save photos to a USB stick:** plug in the stick → Setup → **4. Photos** → **Save photos to USB stick**. They go in a folder called `DREAMS photos <date>`. The first time, pick the stick, tap **Use this folder**, then **Allow**. Photos already saved there are skipped, so tapping it again only adds new ones.
 
 **Songs:** tap the **songs button** (the list-and-note icon) on the bottom bar to see every song. Tap one to play it; after it, the music carries on shuffled.
