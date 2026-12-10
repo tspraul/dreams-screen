@@ -33,7 +33,7 @@ Change these in Setup any time.
 
 ---
 
-## For the TA: looking after the screen
+## Looking after the screen
 
 **Open Setup:** press and hold the **clock** (top left) for 3 seconds. Tap **Done** when finished.
 
