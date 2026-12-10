@@ -103,6 +103,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .lineup strong{font-size:9vw;font-weight:900;color:var(--orange);font-variant-numeric:tabular-nums;line-height:.9}
 .skip{position:absolute;right:2vw;bottom:2vh;background:transparent;border:2px solid var(--line);color:var(--muted);border-radius:1.2vh;padding:1vh 1.4vw;font-size:1.4vw;font-weight:700}
 .lineup-now h2{color:var(--green)}
+.clean .adj{position:absolute;left:2vw;bottom:2vh;display:flex;gap:1vw}
+.clean .adj button{background:transparent;border:2px solid var(--line);color:var(--muted);border-radius:1.2vh;padding:1vh 1.4vw;font-size:1.4vw;font-weight:700}
 .timeup{z-index:19}
 .timeup h2{margin:0;font-size:10vw;line-height:.9;font-weight:900;color:#FCA5A5}
 .timeup .zh2{font-size:4vw;font-weight:700;color:var(--zh)}
@@ -415,6 +417,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
     <div class="step"><em>4</em><b>Sweep the table</b><span>用刷子扫干净桌子</span></div>
   </div>
   <div class="lineup"><span class="l">Line up in<span class="zh">排队倒计时</span></span><strong id="lineTime">8:00</strong></div>
+  <div class="adj"><button type="button" id="cleanMinus">−1 min</button><button type="button" id="cleanPlus">+1 min</button></div>
   <button class="skip" id="skipBtn" type="button">Teacher: hide</button>
 </div>
 <div class="layer clean lineup-now" id="lineNow" hidden>
@@ -431,7 +434,6 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   <div class="zh2">停下来，请看老师。</div>
   <div class="row">
     <button class="big go" id="tuClean" type="button">Start clean-up (5 min)</button>
-    <button class="big" id="tuMore" type="button">+5 min</button>
   </div>
   <button class="skip" id="tuBack" type="button">Back to lesson screen</button>
 </div>
@@ -943,6 +945,13 @@ function endClean(){
 }
 function endLine(){ lineUntil = 0; $('lineNow').hidden = true; $('cleanNowBtn').hidden = false; if (making.on) exitMaking(); else resumeLoop(); }
 $('skipBtn').addEventListener('click', endClean);
+function cleanAdd(min){
+  if (!active) return;
+  active.end = Math.max(Date.now() + 1000, active.end + min*60000);
+  $('lineTime').textContent = fmt(Math.ceil((active.end - Date.now())/1000));
+}
+$('cleanMinus').addEventListener('click', () => cleanAdd(-1));
+$('cleanPlus').addEventListener('click', () => cleanAdd(1));
 $('lineOkBtn').addEventListener('click', endLine);
 const CLEAN_MIN = 5;   // clean-up and line-up countdown when started by hand
 $('cleanNowBtn').addEventListener('click', () => startClean('manual', Date.now() + CLEAN_MIN*60000, true));
@@ -1490,7 +1499,6 @@ function tAdd(min){
 function tDone(quiet){ setState('done'); musicOff(); if (!quiet) chime(3, true); $('timeUp').hidden = false; }
 function hideTimeUp(){ $('timeUp').hidden = true; }
 $('tuClean').addEventListener('click', () => { hideTimeUp(); startClean('manual', Date.now() + CLEAN_MIN*60000, true); });
-$('tuMore').addEventListener('click', () => { hideTimeUp(); tAdd(5); });
 $('tuBack').addEventListener('click', hideTimeUp);
 function makePauseForClean(){ if (making.on && making.state === 'run'){ making.left = remaining(); making.state = 'pause'; saveMaking(); renderMakeControls(); } }
 

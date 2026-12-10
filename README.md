@@ -87,7 +87,7 @@ A second screen for the making part of a lesson. It shows **today's question**, 
    - **−1 min** and **+1 min** change the time while it runs or is paused.
    - **Pause** stops the timer and the music and shows "Freeze! Eyes on the screen" — use it to get everyone's attention. **Keep going** carries on.
    - At 2 minutes left the screen turns orange and chimes once.
-   - At 0 a loud bell rings, the music stops and the whole screen shows "Time's up! Eyes on the teacher", with **Start clean-up (5 min)**, **+5 min**, or **Back to lesson screen**.
+   - At 0 a loud bell rings, the music stops and the whole screen shows "Time's up! Eyes on the teacher", with **Start clean-up (5 min)** or **Back to lesson screen**. On the clean-up screen, small **−1 min** and **+1 min** buttons (bottom left) change the countdown.
 5. **Photos:** students tap **Snap your build 拍作品** as usual. When they keep a photo, it shows full screen for 8 seconds, then the lesson screen comes back. Tap ‹ › to look through this lesson's photos (it then stays open until **✕ Close**). Photos also join the recess slideshow.
 6. **Back to recess:** tap **Recess screen**. It also goes back by itself after the class lines up, after 90 minutes with no timer running, or the next morning.
 
