@@ -7,6 +7,7 @@ The big screen in the DREAMS Lab main studio. It runs on its own all day on the 
 - **How-to clips**: short silent videos, one after each round of photos.
 - **Music** for making time, played from songs copied off a USB stick.
 - **Making time** for lessons: today's question, the Think · Make · Improve loop and a timer that runs the music (see below).
+- **Louder bells:** when a countdown finishes, the screen turns its volume up for a few seconds for the bell, then puts it back.
 - **Clean-up, automatically, Monday to Friday**: the music stops, the screen shows the 4 clean-up steps and counts down to line-up time, then shows "Line up now!" for 4 minutes, until the half hour.
 
 | Group | Clean-up starts | Line up at |
@@ -73,7 +74,7 @@ Change these in Setup any time.
 
 **Clean-up screen when the room is empty** (for example, a grade 2 day with no grade 2s): tap **Teacher: hide** in the bottom corner. It comes back tomorrow.
 
-**Clean up early:** tap **Clean up now** on the bottom bar (6-minute countdown).
+**Clean up early:** tap **Clean up now** on the bottom bar (5-minute countdown).
 
 ### Making time (lessons)
 
@@ -86,7 +87,7 @@ A second screen for the making part of a lesson. It shows **today's question**, 
    - **−1 min** and **+1 min** change the time while it runs or is paused.
    - **Pause** stops the timer and the music and shows "Freeze! Eyes on the screen" — use it to get everyone's attention. **Keep going** carries on.
    - At 2 minutes left the screen turns orange and chimes once.
-   - At 0 it chimes, the music stops and it shows "Time's up!", with **+5 min** or **Clean up** (the usual 6-minute clean-up and line-up).
+   - At 0 a loud bell rings, the music stops and the whole screen shows "Time's up! Eyes on the teacher", with **Start clean-up (5 min)**, **+5 min**, or **Back to lesson screen**.
 5. **Photos:** students tap **Snap your build 拍作品** as usual. When they keep a photo, it shows full screen for 8 seconds, then the lesson screen comes back. Tap ‹ › to look through this lesson's photos (it then stays open until **✕ Close**). Photos also join the recess slideshow.
 6. **Back to recess:** tap **Recess screen**. It also goes back by itself after the class lines up, after 90 minutes with no timer running, or the next morning.
 

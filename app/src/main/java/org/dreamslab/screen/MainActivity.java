@@ -6,8 +6,11 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Base64;
 import android.view.View;
 import android.view.WindowManager;
@@ -373,6 +376,27 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void musicNext() { music.next(); }
         @JavascriptInterface public void musicStop() { music.stop(); }
         @JavascriptInterface public void musicVolume(float v) { music.setVolume(v); }
+
+        /** Turns the screen's media volume up to at least 90% for ms milliseconds (for the bell), then puts it back. */
+        @JavascriptInterface public void loudFor(final int ms) {
+            runOnUiThread(new Runnable() { @Override public void run() {
+                try {
+                    final AudioManager am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+                    if (am == null) return;
+                    final int max = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
+                    final int before = am.getStreamVolume(AudioManager.STREAM_MUSIC);
+                    final int loud = Math.max(before, Math.round(max * 0.9f));
+                    if (loud <= before) return;
+                    am.setStreamVolume(AudioManager.STREAM_MUSIC, loud, 0);
+                    new Handler(Looper.getMainLooper()).postDelayed(new Runnable() { @Override public void run() {
+                        try {
+                            // only put it back if nobody changed the volume in the meantime
+                            if (am.getStreamVolume(AudioManager.STREAM_MUSIC) == loud) am.setStreamVolume(AudioManager.STREAM_MUSIC, before, 0);
+                        } catch (Exception ignored) { }
+                    }}, Math.max(1000, Math.min(ms, 15000)));
+                } catch (Exception ignored) { }
+            }});
+        }
         @JavascriptInterface public String musicStatus() { return music.statusJson(); }
 
         /** Downloads the online challenge list; answers with window.onSheet({...}). */

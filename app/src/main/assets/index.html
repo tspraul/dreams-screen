@@ -103,6 +103,13 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .lineup strong{font-size:9vw;font-weight:900;color:var(--orange);font-variant-numeric:tabular-nums;line-height:.9}
 .skip{position:absolute;right:2vw;bottom:2vh;background:transparent;border:2px solid var(--line);color:var(--muted);border-radius:1.2vh;padding:1vh 1.4vw;font-size:1.4vw;font-weight:700}
 .lineup-now h2{color:var(--green)}
+.timeup{z-index:19}
+.timeup h2{margin:0;font-size:10vw;line-height:.9;font-weight:900;color:#FCA5A5}
+.timeup .zh2{font-size:4vw;font-weight:700;color:var(--zh)}
+.timeup .eyes{margin-top:3vh;font-size:5vw;font-weight:900;line-height:1}
+.timeup .row{display:flex;gap:2vw;margin-top:4vh}
+.timeup .big{height:11vh;border-radius:2vh;border:0;padding:0 3vw;font-size:2.8vw;font-weight:900;background:#3A1A6B;color:#fff}
+.timeup .big.go{background:var(--orange)}
 
 /* snap */
 .cam{background:#000;gap:0;padding:0}
@@ -414,6 +421,19 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   <h2>Line up now!</h2>
   <div class="zh2">现在排队！</div>
   <button class="skip" id="lineOkBtn" type="button">Teacher: hide</button>
+</div>
+
+<!-- lesson timer finished -->
+<div class="layer timeup" id="timeUp" hidden>
+  <h2>Time's up!</h2>
+  <div class="zh2">时间到！</div>
+  <div class="eyes">Stop. Eyes on the teacher.</div>
+  <div class="zh2">停下来，请看老师。</div>
+  <div class="row">
+    <button class="big go" id="tuClean" type="button">Start clean-up (5 min)</button>
+    <button class="big" id="tuMore" type="button">+5 min</button>
+  </div>
+  <button class="skip" id="tuBack" type="button">Back to lesson screen</button>
 </div>
 
 <!-- snap -->
@@ -895,7 +915,7 @@ function tick(){
     const left = Math.ceil((active.end - now)/1000);
     if (left <= 0){
       $('clean').hidden = true; $('lineNow').hidden = false;
-      chime(3); lineUntil = now + 4*60000; active = null;
+      chime(3, true); lineUntil = now + 4*60000; active = null;
     } else {
       $('lineTime').textContent = fmt(left);
     }
@@ -913,7 +933,7 @@ function startClean(id, end, manual){
   makePauseForClean();
   $('lineNow').hidden = true; $('clean').hidden = false;
   $('lineTime').textContent = fmt(Math.ceil((end-Date.now())/1000));
-  chime(2);
+  chime(2, !manual);   // the recess countdown finishing: loud
 }
 function endClean(){
   if (active && !active.manual) skip(active.id);
@@ -924,21 +944,36 @@ function endClean(){
 function endLine(){ lineUntil = 0; $('lineNow').hidden = true; $('cleanNowBtn').hidden = false; if (making.on) exitMaking(); else resumeLoop(); }
 $('skipBtn').addEventListener('click', endClean);
 $('lineOkBtn').addEventListener('click', endLine);
-$('cleanNowBtn').addEventListener('click', () => startClean('manual', Date.now() + 6*60000, true));
+const CLEAN_MIN = 5;   // clean-up and line-up countdown when started by hand
+$('cleanNowBtn').addEventListener('click', () => startClean('manual', Date.now() + CLEAN_MIN*60000, true));
 
 /* chime with WebAudio (no sound file needed) */
 let actx = null;
-function chime(n){
+function chime(n, loud){
   try{
     actx = actx || new (window.AudioContext||window.webkitAudioContext)();
     if (actx.resume) actx.resume();
-    const t0 = actx.currentTime;
+    if (loud && S && typeof S.loudFor === 'function'){ try{ S.loudFor(Math.round(n*1100 + 2500)); }catch(e){} }
+    const t0 = actx.currentTime + (loud ? 0.25 : 0);   // give the volume a moment to go up
+    let out = actx.destination;
+    if (loud){
+      // a fuller, brighter bell, pushed through a compressor so it is as loud as the speaker allows
+      const comp = actx.createDynamicsCompressor();
+      comp.threshold.value = -24; comp.knee.value = 6; comp.ratio.value = 10; comp.attack.value = 0.002; comp.release.value = 0.2;
+      const master = actx.createGain(); master.gain.value = 1.6;
+      comp.connect(master); master.connect(actx.destination); out = comp;
+    }
+    const len = loud ? 1.4 : 0.9;
     for (let i=0;i<n;i++){
       [784,1047].forEach((f,j) => {
-        const o=actx.createOscillator(), g=actx.createGain(), t=t0+i*0.9+j*0.22;
-        o.type='triangle'; o.frequency.value=f; o.connect(g); g.connect(actx.destination);
-        g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.9,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+0.9);
-        o.start(t); o.stop(t+0.95);
+        const t = t0 + i*(loud ? 1.1 : 0.9) + j*0.22;
+        const parts = loud ? [[1,'triangle',1],[2,'sine',.5],[3,'square',.12],[4.2,'sine',.18]] : [[1,'triangle',.9]];
+        parts.forEach(([mult, type, peak]) => {
+          const o=actx.createOscillator(), g=actx.createGain();
+          o.type=type; o.frequency.value=f*mult; o.connect(g); g.connect(out);
+          g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(peak,t+0.015); g.gain.exponentialRampToValueAtTime(0.0001,t+len/mult**0.3);
+          o.start(t); o.stop(t+len+0.05);
+        });
       });
     }
   }catch(e){}
@@ -1399,7 +1434,7 @@ function enterMaking(){
 function exitMaking(){
   if (making.state === 'run') musicOff();
   making.on = false; making.state = 'idle'; making.warned = false; saveMaking();
-  $('make').hidden = true; $('qpick').hidden = true; closeViewer();
+  $('make').hidden = true; $('qpick').hidden = true; closeViewer(); $('timeUp').hidden = true;
   modeLabel();
   tick();
   refresh(); buildSeq(); pos = 0; resumeLoop();
@@ -1438,7 +1473,7 @@ function remaining(){
   if (making.state === 'done') return 0;
   return making.mins * 60000;
 }
-function setState(st){ making.state = st; touch(); renderMakeControls(); makeTick(); }
+function setState(st){ making.state = st; if (st !== 'done') $('timeUp').hidden = true; touch(); renderMakeControls(); makeTick(); }
 function tStart(){ making.total = making.mins*60000; making.end = Date.now() + making.total; making.warned = making.total < 5*60000; setState('run'); musicOn(); }
 function tPause(){ making.left = remaining(); setState('pause'); musicOff(); chime(1); }
 function tResume(){ making.end = Date.now() + making.left; setState('run'); musicOn(); }
@@ -1452,7 +1487,11 @@ function tAdd(min){
   if (remaining() > 2*60000 && making.total >= 5*60000) making.warned = false;
   touch(); makeTick();
 }
-function tDone(quiet){ setState('done'); musicOff(); if (!quiet) chime(3); }
+function tDone(quiet){ setState('done'); musicOff(); if (!quiet) chime(3, true); $('timeUp').hidden = false; }
+function hideTimeUp(){ $('timeUp').hidden = true; }
+$('tuClean').addEventListener('click', () => { hideTimeUp(); startClean('manual', Date.now() + CLEAN_MIN*60000, true); });
+$('tuMore').addEventListener('click', () => { hideTimeUp(); tAdd(5); });
+$('tuBack').addEventListener('click', hideTimeUp);
 function makePauseForClean(){ if (making.on && making.state === 'run'){ making.left = remaining(); making.state = 'pause'; saveMaking(); renderMakeControls(); } }
 
 function tb(cls, en, zh, fn){
@@ -1476,7 +1515,7 @@ function renderMakeControls(){
   } else if (st === 'pause'){
     btns.append(tb('go', '▶ Keep going', '', tResume), tb('sm', '−1 min', '', () => tAdd(-1)), tb('sm', '+1 min', '', () => tAdd(1)), tb('sm', 'Stop timer', '', tStop));
   } else {
-    btns.append(tb('go', '+5 min', '', () => tAdd(5)), tb('pa', 'Clean up', '', () => startClean('manual', Date.now() + 6*60000, true)), tb('sm', 'New timer', '', tStop));
+    btns.append(tb('go', '+5 min', '', () => tAdd(5)), tb('pa', 'Clean up', '', () => startClean('manual', Date.now() + CLEAN_MIN*60000, true)), tb('sm', 'New timer', '', tStop));
   }
   $('make').classList.toggle('paused', st === 'pause');
 }
