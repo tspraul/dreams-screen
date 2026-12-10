@@ -6,6 +6,7 @@ The big screen in the DREAMS Lab main studio. It runs on its own all day on the 
 - **"Snap your build 拍作品"**: kids hold their project up to the MAXHUB camera and take a photo. Photos join the slideshow and delete themselves after 4 weeks.
 - **How-to clips**: short silent videos, one after each round of photos.
 - **Music** for making time, played from songs copied off a USB stick.
+- **Lesson screen**, with a Question view and a Centers view.
 - **Making time** for lessons: today's question, the Think · Make · Improve loop and a timer that runs the music (see below).
 - **Louder bells:** when a countdown finishes, the screen turns its volume up for a few seconds for the bell, then puts it back.
 - **Clean-up, automatically, Monday to Friday**: the music stops, the screen shows the 4 clean-up steps and counts down to line-up time, then shows "Line up now!" for 4 minutes, until the half hour.
@@ -90,6 +91,14 @@ A second screen for the making part of a lesson. It shows **today's question**, 
    - At 0 a loud bell rings, the music stops and the whole screen shows "Time's up! Eyes on the teacher", with **Start clean-up (5 min)** or **Back to lesson screen**. On the clean-up screen, small **−1 min** and **+1 min** buttons (bottom left) change the countdown.
 5. **Photos:** students tap **Snap your build 拍作品** as usual. When they keep a photo, it shows full screen for 8 seconds, then the lesson screen comes back. Tap ‹ › to look through this lesson's photos (it then stays open until **✕ Close**). Photos also join the recess slideshow.
 6. **Back to recess:** tap **Recess screen**. It also goes back by itself after the class lines up, after 90 minutes with no timer running, or the next morning.
+
+### Centers (lesson screen)
+
+For a centers session, tap **Centers** at the top of the timer panel (tap **Question** to go back). The screen shows each center with its picture, name and focus question, in English and Chinese, plus the centers rule. The timer, music, Snap and clean-up work the same.
+
+- **Choose the centers:** tap **Today's centers** → tap a set (K.14 Push/Pull Choice Day, K.10, G1 1.1, G1 1.3, G2 2.5), or tap centers in the library to add or remove them. They show in the order you tap them.
+- **Children per center:** pick a number (K.14 starts at 2) or No limit. It shows in the rule at the top.
+- **Add a center:** at the bottom of the list: English name and focus question (Chinese optional), pick a picture, **Add center**. It's only on that screen; remove it with ✕ (tap twice). To add a center for every screen, add it to the `CENTERS` list in `index.html`.
 
 **Add your own question:** in the question list, scroll down to **Add your own question** → English (Chinese optional) → pick its step → **Add question**. It's only on that screen. Remove it with ✕ (tap twice). To add a question for every screen, add it to the `QUESTIONS` list in `index.html`.
 
