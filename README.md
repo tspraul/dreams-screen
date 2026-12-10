@@ -86,7 +86,7 @@ A second screen for the making part of a lesson. It shows **today's question**, 
 1. Tap **Lesson screen** on the bottom bar.
 2. **Question:** tap the question → tap a question. The Chinese is already written. Picking a question also lights up its step on the loop.
 3. **Step:** tap Think, Make or Improve to move "We are here".
-4. **Timer:** tap the minutes (5–40), then **Start**. The music starts with the timer.
+4. **Timer:** tap the minutes (10–60), then **Start**. The music starts with the timer.
    - **−1 min** and **+1 min** change the time while it runs or is paused.
    - **Pause** stops the timer and the music and shows "Freeze! Eyes on the screen" — use it to get everyone's attention. **Keep going** carries on.
    - At 2 minutes left the screen turns orange and chimes once.
@@ -96,7 +96,7 @@ A second screen for the making part of a lesson. It shows **today's question**, 
 
 ### Centers (lesson screen)
 
-For a centers session, tap **Centers** at the top of the timer panel (tap **Question** to go back). The screen shows each center with its picture, name and focus question, in English and Chinese, plus the centers rule. The timer, music, Snap and clean-up work the same.
+For a centers session, tap **Centers** at the top of the timer panel (tap **Question** to go back). The screen shows each center with its picture, name and focus question, in English and Chinese, under "At every center: THINK what you will try, MAKE it, IMPROVE it." The small clipboard button (top right) opens the center rules full screen; tap **Close** to go back. The timer, music, Snap and clean-up work the same.
 
 - **Choose the centers:** tap **Today's centers** → tap a set (K.14 Push/Pull Choice Day, K.10, G1 1.1, G1 1.3, G2 2.5), or tap centers in the library to add or remove them. They show in the order you tap them.
 - **Children per center:** pick a number (K.14 starts at 2) or No limit. It shows in the rule at the top.
