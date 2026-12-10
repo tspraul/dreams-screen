@@ -1167,9 +1167,20 @@ function camLook(v){
   v.style.transformOrigin = '50% ' + (a*100) + '%';
   v.style.transform = 'scaleX(-1) scale(' + z + ')';
 }
+/* Keep the camera pointing straight ahead: turn off auto-framing (the camera following people)
+   and centre pan, if the camera lets the app control these. */
+function holdStill(st){
+  st.getVideoTracks().forEach(t => {
+    const caps = t.getCapabilities ? t.getCapabilities() : {}, adv = {};
+    if ('faceFraming' in caps) adv.faceFraming = false;
+    if (caps.pan && caps.pan.max != null) adv.pan = (caps.pan.min + caps.pan.max) / 2;
+    if (Object.keys(adv).length && t.applyConstraints) t.applyConstraints({advanced:[adv]}).catch(()=>{});
+  });
+}
 async function startStream(){
   if (stream){ stream.getTracks().forEach(t => t.stop()); stream = null; }
   stream = await openStream();
+  holdStill(stream);
   const v = $('camVid'); camLook(v); v.srcObject = stream;
   const p = v.play(); if (p && p.catch) p.catch(()=>{});
   stream.getVideoTracks().forEach(t => { t.onended = () => { if (!$('cam').hidden) restartCam(); }; });
@@ -1218,7 +1229,7 @@ $('camTake').addEventListener('click', () => {
     const z = cfg.camZoom || 1, a = cfg.camAim == null ? 0.5 : cfg.camAim;
     const sw = Math.round(w / z), sh = Math.round(h / z), sx = Math.round((w - sw) / 2), sy = Math.round((h - sh) * a);
     const c = document.createElement('canvas'); c.width = sw; c.height = sh;
-    const g = c.getContext('2d'); g.translate(sw,0); g.scale(-1,1); g.drawImage(v, sx, sy, sw, sh, 0, 0, sw, sh);   // the part kids saw, mirrored as on screen
+    c.getContext('2d').drawImage(v, sx, sy, sw, sh, 0, 0, sw, sh);   // the part kids saw, not mirrored, so writing reads the right way
     shotData = c.toDataURL('image/jpeg', 0.85);
     $('camShot').src = shotData; $('camShot').hidden = false; $('camVid').hidden = true; $('camRowShot').hidden = false;
   }, 1000);

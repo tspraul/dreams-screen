@@ -69,6 +69,8 @@ Change these in Setup any time.
 
 **Camera too high?** Setup → **4. Photos** → **Camera: point it lower**. Pick a **Zoom** (try 1.5×) and **Aim** (Lower or Bottom), tap **Show camera** and stand where a student would. Photos then show only that part of the camera's view. If a USB camera is plugged in, you can choose it there too.
 
+**Camera following people side to side?** The app asks the camera to stay pointed straight ahead. If it still moves, turn off auto-framing or tracking in the MAXHUB's own camera settings. The live picture is a mirror, like a mirror on the wall; saved photos are not mirrored, so writing on a build reads the right way.
+
 **Save photos to a USB stick:** plug in the stick → Setup → **4. Photos** → **Save photos to USB stick**. They go in a folder called `DREAMS photos <date>`. The first time, pick the stick, tap **Use this folder**, then **Allow**. Photos already saved there are skipped, so tapping it again only adds new ones.
 
 **Songs:** tap the **songs button** (the list-and-note icon) on the bottom bar to see every song. Tap one to play it; after it, the music carries on shuffled.
