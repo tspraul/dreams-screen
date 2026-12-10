@@ -8,7 +8,7 @@ The big screen in the DREAMS Lab main studio. It runs on its own all day on the 
 - **Music** for making time, played from songs copied off a USB stick.
 - **Lesson screen**, with a Question view and a Centers view.
 - **Making time** for lessons: today's question, the Think · Make · Improve loop and a timer that runs the music (see below).
-- **Louder bells:** when a countdown finishes, the screen turns its volume up for a few seconds for the bell, then puts it back.
+- **Bell when a timer ends:** Setup → **6. Music** → **Bell when a timer ends**: **Soft**, **Medium** (the usual) or **Loud** (turns the screen's volume up for a few seconds, then puts it back). Tapping one plays it so you can hear it.
 - **Clean-up, automatically, Monday to Friday**: the music stops, the screen shows the 4 clean-up steps and counts down to line-up time, then shows "Line up now!" for 4 minutes, until the half hour.
 
 | Group | Clean-up starts | Line up at |
@@ -67,7 +67,7 @@ Change these in Setup any time.
 
 **Delete several photos:** Setup → **4. Photos** → **Choose photos to delete** → tap the photos (or **Select all**) → **Delete** → tap it again to confirm. On the lesson screen, **Delete photo** (tap twice) removes the photo on screen.
 
-**Camera too high?** Setup → **4. Photos** → **Camera: point it lower**. Pick a **Zoom** (try 1.5×) and **Aim** (Lower or Bottom), tap **Show camera** and stand where a student would. Photos then show only that part of the camera's view. If a USB camera is plugged in, you can choose it there too.
+**Camera too high?** Setup → **4. Photos** → **Camera: point it lower**. Pick a **Zoom** (try 1.5×) and **Aim** (Lower or Bottom), tap **Show camera** and stand where a student would. Photos then show only that part of the camera's view. If a USB camera is plugged in, you can choose it there too. The app uses the camera's sharpest picture; **Show camera** shows its size (for example 1920×1080).
 
 **Camera following people side to side?** The app asks the camera to stay pointed straight ahead. If it still moves, turn off auto-framing or tracking in the MAXHUB's own camera settings. The live picture is a mirror, like a mirror on the wall; saved photos are not mirrored, so writing on a build reads the right way.
 
@@ -90,7 +90,7 @@ A second screen for the making part of a lesson. It shows **today's question**, 
    - **−1 min** and **+1 min** change the time while it runs or is paused.
    - **Pause** stops the timer and the music and shows "Freeze! Eyes on the screen" — use it to get everyone's attention. **Keep going** carries on.
    - At 2 minutes left the screen turns orange and chimes once.
-   - At 0 a loud bell rings, the music stops and the whole screen shows "Time's up! Eyes on the teacher", with **Start clean-up (5 min)** or **Back to lesson screen**. On the clean-up screen, small **−1 min** and **+1 min** buttons (bottom left) change the countdown.
+   - At 0 the bell rings, the music stops and the whole screen shows "Time's up! Eyes on the teacher", with **Start clean-up (5 min)** or **Back to lesson screen**. On the clean-up screen, small **−1 min** and **+1 min** buttons (bottom left) change the countdown.
 5. **Photos:** students tap **Snap your build 拍作品** as usual. When they keep a photo, it shows full screen for 8 seconds, then the lesson screen comes back. Tap ‹ › to look through this lesson's photos (it then stays open until **✕ Close**). Photos also join the recess slideshow.
 6. **Back to recess:** tap **Recess screen**. It also goes back by itself after the class lines up, after 90 minutes with no timer running, or the next morning.
 

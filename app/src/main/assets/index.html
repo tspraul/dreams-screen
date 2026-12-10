@@ -624,6 +624,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   <h2>6. Music</h2>
   <div class="vol"><span>Volume</span><input type="range" id="vol" min="0" max="100" step="5"><span id="volVal"></span></div>
   <div class="files" id="musicList" style="margin-top:12px"></div>
+  <div class="hint" style="margin:16px 0 0">Bell when a timer ends</div><div class="chips" id="bellChips"></div>
 
   <p class="small" style="margin-top:28px" id="ver"></p>
 </div>
@@ -802,7 +803,7 @@ const DEFAULTS = {
     {id:'g2',  label:'Grade 2',   start:'11:52', end:'11:56', on:true},
     {id:'g35', label:'Grades 3–5', start:'12:23', end:'12:26', on:true}
   ],
-  photoSec:8, challengeSec:20, volume:50, skipped:{}, ideaPicks:{}, custom:[], sheetUrl:'', myQuestions:[], myCenters:[], camZoom:1, camAim:0.5, camId:'', v:4
+  photoSec:8, challengeSec:20, volume:50, skipped:{}, ideaPicks:{}, custom:[], sheetUrl:'', myQuestions:[], myCenters:[], camZoom:1, camAim:0.5, camId:'', bell:'medium', v:4
 };
 let cfg = load();
 function load(){
@@ -1052,18 +1053,21 @@ $('cleanNowBtn').addEventListener('click', () => startClean('manual', Date.now()
 
 /* chime with WebAudio (no sound file needed) */
 let actx = null;
+/* loud = a timer ended. How loud is set in Setup → Music → Bell: Soft (plain bell), Medium (fuller bell), Loud (fuller bell + screen volume turned up). */
 function chime(n, loud){
+  const lvl = loud ? (cfg.bell || 'medium') : 'soft';
+  loud = lvl !== 'soft';
   try{
     actx = actx || new (window.AudioContext||window.webkitAudioContext)();
     if (actx.resume) actx.resume();
-    if (loud && S && typeof S.loudFor === 'function'){ try{ S.loudFor(Math.round(n*1100 + 2500)); }catch(e){} }
-    const t0 = actx.currentTime + (loud ? 0.25 : 0);   // give the volume a moment to go up
+    if (lvl === 'loud' && S && typeof S.loudFor === 'function'){ try{ S.loudFor(Math.round(n*1100 + 2500)); }catch(e){} }
+    const t0 = actx.currentTime + (lvl === 'loud' ? 0.25 : 0);   // give the volume a moment to go up
     let out = actx.destination;
     if (loud){
       // a fuller, brighter bell, pushed through a compressor so it is as loud as the speaker allows
       const comp = actx.createDynamicsCompressor();
       comp.threshold.value = -24; comp.knee.value = 6; comp.ratio.value = 10; comp.attack.value = 0.002; comp.release.value = 0.2;
-      const master = actx.createGain(); master.gain.value = 1.6;
+      const master = actx.createGain(); master.gain.value = lvl === 'loud' ? 1.6 : 0.8;
       comp.connect(master); master.connect(actx.destination); out = comp;
     }
     const len = loud ? 1.4 : 0.9;
@@ -1148,9 +1152,9 @@ let watchT = null, lastT = -1, still = 0, restarts = 0, frames = 0;
    The same crop is used for the live picture and the saved photo. */
 function camConstraints(){
   const dev = cfg.camId ? {deviceId:{exact:cfg.camId}} : {};
-  const big = (cfg.camZoom||1) > 1;   // zooming needs more pixels to stay sharp
-  return [
-    {video:Object.assign({width:{ideal: big ? 1920 : 1280}, height:{ideal: big ? 1080 : 720}, frameRate:{ideal:15, max:30}}, dev), audio:false},
+  return [   // ask for the sharpest picture first, then fall back
+    {video:Object.assign({width:{ideal:3840}, height:{ideal:2160}, frameRate:{ideal:15, max:30}}, dev), audio:false},
+    {video:Object.assign({width:{ideal:1920}, height:{ideal:1080}}, dev), audio:false},
     {video:Object.assign({width:{ideal:1280}, height:{ideal:720}}, dev), audio:false},
     {video:true, audio:false}
   ];
@@ -1171,10 +1175,11 @@ function camLook(v){
    and centre pan, if the camera lets the app control these. */
 function holdStill(st){
   st.getVideoTracks().forEach(t => {
-    const caps = t.getCapabilities ? t.getCapabilities() : {}, adv = {};
-    if ('faceFraming' in caps) adv.faceFraming = false;
-    if (caps.pan && caps.pan.max != null) adv.pan = (caps.pan.min + caps.pan.max) / 2;
-    if (Object.keys(adv).length && t.applyConstraints) t.applyConstraints({advanced:[adv]}).catch(()=>{});
+    const caps = t.getCapabilities ? t.getCapabilities() : {}, adv = [];
+    if ('faceFraming' in caps) adv.push({faceFraming:false});
+    if (caps.pan && caps.pan.max != null) adv.push({pan:(caps.pan.min + caps.pan.max) / 2});
+    if (caps.width && caps.width.max && caps.height && caps.height.max) adv.push({width:caps.width.max, height:caps.height.max});   // the camera's full resolution
+    if (adv.length && t.applyConstraints) t.applyConstraints({advanced:adv}).catch(()=>{});   // each one is tried on its own
   });
 }
 async function startStream(){
@@ -1230,7 +1235,7 @@ $('camTake').addEventListener('click', () => {
     const sw = Math.round(w / z), sh = Math.round(h / z), sx = Math.round((w - sw) / 2), sy = Math.round((h - sh) * a);
     const c = document.createElement('canvas'); c.width = sw; c.height = sh;
     c.getContext('2d').drawImage(v, sx, sy, sw, sh, 0, 0, sw, sh);   // the part kids saw, not mirrored, so writing reads the right way
-    shotData = c.toDataURL('image/jpeg', 0.85);
+    shotData = c.toDataURL('image/jpeg', 0.92);
     $('camShot').src = shotData; $('camShot').hidden = false; $('camVid').hidden = true; $('camRowShot').hidden = false;
   }, 1000);
 });
@@ -1277,8 +1282,9 @@ async function renderCamSetup(){
 async function restartTest(){ stopTest(); await startTest(); }
 async function startTest(){
   try{
-    testStream = await openStream();
-    const v = $('camTestVid'); camLook(v); v.srcObject = testStream; const p = v.play(); if (p && p.catch) p.catch(()=>{});
+    testStream = await openStream(); holdStill(testStream);
+    const v = $('camTestVid');
+    v.onresize = v.onloadedmetadata = () => { $('camTest').querySelector('.frame').textContent = 'This is what the photo will show (camera: ' + v.videoWidth + '×' + v.videoHeight + ')'; }; camLook(v); v.srcObject = testStream; const p = v.play(); if (p && p.catch) p.catch(()=>{});
     $('camTest').hidden = false; $('camTestBtn').textContent = 'Hide camera';
     renderCamSetup();   // camera names show once the camera is allowed
   }catch(e){ $('camTestBtn').textContent = 'Camera not available'; }
@@ -1338,7 +1344,9 @@ clk.addEventListener('contextmenu', e => e.preventDefault());
 clk.addEventListener('pointerdown', e => { try{ clk.setPointerCapture(e.pointerId); }catch(x){} clkT = setTimeout(openSetup, 3000); });
 ['pointerup','pointercancel','lostpointercapture'].forEach(ev => clk.addEventListener(ev, () => clearTimeout(clkT)));
 
-function openSetup(){ pauseLoop(); $('setup').hidden = false; renderSetup(); renderCamSetup(); $('setup').scrollTop = 0; }
+const BELLS = [['soft','Soft'],['medium','Medium'],['loud','Loud']];
+function renderBell(){ chipRow($('bellChips'), BELLS, cfg.bell || 'medium', v => { cfg.bell = v; save(); renderBell(); chime(3, true); }); }
+function openSetup(){ pauseLoop(); $('setup').hidden = false; renderSetup(); renderCamSetup(); renderBell(); $('setup').scrollTop = 0; }
 $('closeSetup').addEventListener('click', () => { stopTest(); photoSel = null; $('setup').hidden = true; refresh(); buildSeq(); pos = 0; resumeLoop(); });
 window.onBack = () => { if (!$('setup').hidden) $('closeSetup').click(); else if (!$('cam').hidden) closeCam(); else if (!$('playlist').hidden) closePlaylist(); else if (!$('viewer').hidden) closeViewer(); else if (!$('qpick').hidden) closePicker(); else if (!$('cpick').hidden) closeCPicker(); };
 
