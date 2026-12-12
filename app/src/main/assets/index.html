@@ -323,19 +323,27 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .make.centers .mins{width:3vw;font-size:1.3vw}
 .make.centers .mk-row{gap:.4vw}
 .make.paused .c-grid,.make.paused .c-head{opacity:.45}
-.ccard{background:var(--panel);border-radius:2.2vh;border-left:1.2vh solid var(--cc);padding:1.6vh 1.2vw;display:flex;flex-direction:column;text-align:left;gap:.6vh;min-height:0;overflow:hidden}
-.ccard .hd{display:flex;align-items:center;gap:1vw;margin-bottom:.6vh}
-.ccard .hd > div:last-child{min-width:0}
-.ccard .ic{width:11vh;height:11vh;flex:none;border-radius:50%;background:var(--cc);display:flex;align-items:center;justify-content:center}
-.ccard .ic svg{width:72%;height:72%}
-.ccard .nm{font-size:2.1vw;font-weight:900;line-height:1.05}
-.ccard .nz{font-size:1.6vw;font-weight:700;color:var(--zh);line-height:1.1}
-.ccard .q{font-size:1.45vw;font-weight:700;line-height:1.25}
-.ccard .qz{font-size:1.3vw;font-weight:700;color:var(--zh);line-height:1.3}
-.c-grid.n7 .ccard .ic,.c-grid.n8 .ccard .ic,.c-grid.n9 .ccard .ic{width:9vh;height:9vh}
-.c-grid.n7 .ccard .nm,.c-grid.n8 .ccard .nm,.c-grid.n9 .ccard .nm{font-size:1.7vw}
-.c-grid.n7 .ccard .q,.c-grid.n8 .ccard .q,.c-grid.n9 .ccard .q{font-size:1.15vw}
-.c-grid.n7 .ccard .qz,.c-grid.n8 .ccard .qz,.c-grid.n9 .ccard .qz{font-size:1.05vw}
+.ccard{background:var(--panel);border:0;border-radius:2.2vh;border-bottom:1.2vh solid var(--cc);padding:2vh 1vw 1.6vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.4vh;min-height:0;overflow:hidden;color:var(--ink)}
+.ccard:active{transform:scale(.97)}
+.ccard .ic{height:62%;max-height:24vh;aspect-ratio:1;flex:none;border-radius:50%;background:var(--cc);display:flex;align-items:center;justify-content:center;margin-bottom:1vh}
+.ccard .ic svg{width:74%;height:74%}
+.ccard .nm{font-size:2.4vw;font-weight:900;line-height:1.05}
+.ccard .nz{font-size:1.9vw;font-weight:700;color:var(--zh);line-height:1.15}
+.c-grid.n7 .ccard .nm,.c-grid.n8 .ccard .nm,.c-grid.n9 .ccard .nm{font-size:1.9vw}
+.c-grid.n7 .ccard .nz,.c-grid.n8 .ccard .nz,.c-grid.n9 .ccard .nz{font-size:1.5vw}
+.cdetail{z-index:18;background:rgba(20,6,40,.92)}
+.cd-box{display:flex;align-items:center;gap:4vw;max-width:88vw;background:var(--panel);border-radius:3vh;border-left:2vh solid var(--cc);padding:5vh 4vw;text-align:left}
+.cd-ic{flex:none;width:34vh;height:34vh;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.cd-ic svg{width:74%;height:74%}
+.cd-txt h2{margin:0 0 2vh;font-size:4.4vw;font-weight:900;line-height:1}
+.cd-txt h2 .zh{margin-left:1vw;font-size:.7em}
+.cd-d{margin:0;font-size:2.4vw;font-weight:700;line-height:1.3}
+.cd-dz{margin:1vh 0 0;font-size:2vw;font-weight:700;line-height:1.35}
+.cd-q{margin-top:3.5vh;border-top:3px solid var(--line);padding-top:2.5vh}
+.cd-ql{font-size:1.5vw;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.cd-ql .zh{margin-left:.6vw;text-transform:none}
+.cd-q p{margin:.8vh 0 0;font-size:2.8vw;font-weight:900;line-height:1.2}
+.cd-q p.zh{font-size:2.2vw;font-weight:700}
 .c-empty{grid-column:1 / -1;align-self:center;text-align:center;color:var(--muted);font-size:2vw;font-weight:800}
 /* centers picker */
 .cpick{position:absolute;top:0;right:0;bottom:0;left:0;z-index:8;background:#220B44;overflow:auto;padding:8vh 3vw 4vh;font-size:20px}
@@ -460,6 +468,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
       <label>名称（中文）optional<input type="text" id="caNameZh"></label>
       <label>Focus question (English)<input type="text" id="caQ" placeholder="What will you sew? How will you keep it together?"></label>
       <label>问题（中文）optional<input type="text" id="caQZh"></label>
+      <label>What to do there (English) optional<input type="text" id="caD" placeholder="Choose fabric and thread. Sew a small pouch."></label>
+      <label>做什么（中文）optional<input type="text" id="caDZh"></label>
     </div>
     <div class="hint" style="margin:10px 0 0;color:var(--muted)">Picture</div>
     <div class="icpick" id="caIcons"></div>
@@ -538,6 +548,24 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
     <button class="big go" id="tuClean" type="button">Start clean-up (5 min)</button>
   </div>
   <button class="skip" id="tuBack" type="button">Back to lesson screen</button>
+</div>
+
+<!-- one center, big (tap a center card) -->
+<div class="layer cdetail" id="cDetail" hidden>
+  <div class="cd-box">
+    <div class="cd-ic" id="cdIc"></div>
+    <div class="cd-txt">
+      <h2><span id="cdName"></span> <span class="zh" id="cdNameZh"></span></h2>
+      <p class="cd-d" id="cdDesc"></p>
+      <p class="cd-dz zh" id="cdDescZh"></p>
+      <div class="cd-q" id="cdQBox">
+        <div class="cd-ql">Focus question <span class="zh">问题</span></div>
+        <p id="cdQ"></p>
+        <p class="zh" id="cdQZh"></p>
+      </div>
+    </div>
+  </div>
+  <button class="skip" id="cdClose" type="button">Close</button>
 </div>
 
 <!-- center rules (Centers view, small clipboard button) -->
@@ -1571,7 +1599,7 @@ function enterMaking(){
 function exitMaking(){
   if (making.state === 'run') musicOff();
   making.on = false; making.state = 'idle'; making.warned = false; saveMaking();
-  $('make').hidden = true; $('qpick').hidden = true; $('cpick').hidden = true; $('cRules').hidden = true; closeViewer(); $('timeUp').hidden = true;
+  $('make').hidden = true; $('qpick').hidden = true; $('cpick').hidden = true; $('cRules').hidden = true; $('cDetail').hidden = true; closeViewer(); $('timeUp').hidden = true;
   modeLabel();
   tick();
   refresh(); buildSeq(); pos = 0; resumeLoop();
@@ -1699,41 +1727,53 @@ $('vClose').addEventListener('click', closeViewer);
 /* ---------- Centers: a second view of the lesson screen ----------
    Pick a set (e.g. K.14) or tap centers from the library. Each center has a picture, a name and its focus question.
    To add a center for every screen, add it to CENTERS (and to a set in CENTER_SETS if you like). */
-const IC = {   // simple line pictures, drawn white on the center's colour
-  wind:'<path d="M22 8h20v48H22z" fill="none"/><path d="M32 46V26M26 32l6-6 6 6M28 52v-4M36 52v-4"/><circle cx="32" cy="18" r="4"/>',
-  marble:'<path d="M10 14h26l-6 10M54 26H28l6 10M10 38h26l-6 10"/><circle cx="46" cy="50" r="5"/>',
-  wreck:'<path d="M8 56V10h48v46M8 10"/><path d="M32 10v20"/><path d="M26 30h12l-2 12h-8z"/><path d="M44 56V46h8v10M44 46v-8h8v8"/>',
-  fan:'<path d="M14 50 26 30"/><path d="M26 30c-4-10 2-20 12-20-1 10-5 16-12 20z"/><circle cx="48" cy="44" r="6"/><path d="M34 40h4M32 48h5"/>',
-  magnet:'<path d="M14 10v16a12 12 0 0 0 24 0V10h-8v16a4 4 0 0 1-8 0V10z"/><path d="M14 16h8M30 16h8"/><path d="M38 46h16v8H38zM40 54v2M52 54v2M42 46l2-4h8l2 4"/>',
-  lego:'<path d="M10 28h44v22H10z"/><path d="M16 28v-6h8v6M28 28v-6h8v6M40 28v-6h8v6"/>',
-  chain:'<path d="M10 52h46"/><path d="M12 52V30h5v22M22 52 27 32l5 1.5-5 18.5M34 52l9-17 4.5 2.4L39 52M46 52l12-12 3.5 3.5L50 52"/>',
-  making:'<circle cx="16" cy="44" r="6"/><circle cx="30" cy="50" r="6"/><path d="M20 40 44 12M26 45l22-24"/><path d="M38 34h18v20H38z"/>',
-  pvc:'<path d="M12 22h28v28H12zM24 12h28v28H24zM12 22l12-10M40 22l12-10M40 50l12-10M12 50l12-10"/>',
-  d3:'<path d="M32 10 52 21v22L32 54 12 43V21z"/><path d="M12 21l20 11 20-11M32 32v22"/>',
-  teacher:'<path d="M32 8l6.5 14 15.5 2-11.5 10.5L45.5 50 32 42.5 18.5 50l3-15.5L10 24l15.5-2z"/>',
-  flier:'<path d="M32 30v24M26 54h12"/><path d="M32 30C24 26 14 24 8 26c8-8 18-6 24 4zM32 30c8-4 18-6 24-4-8-8-18-6-24 4z"/>',
-  sew:'<path d="M14 50 50 14"/><path d="M46 12a4 4 0 1 1 6 6"/><path d="M18 40c8 2 10 10 18 10s10-6 16-4"/>',
-  bulb:'<path d="M24 40c-6-4-8-10-8-14a16 16 0 0 1 32 0c0 4-2 10-8 14v6H24z"/><path d="M26 52h12M28 58h8"/>',
-  gear:'<circle cx="32" cy="32" r="8"/><path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M15 49l6-6M43 21l6-6"/>',
-  robot:'<path d="M16 22h32v26H16z"/><circle cx="26" cy="34" r="3"/><circle cx="38" cy="34" r="3"/><path d="M32 22v-8M28 14h8M26 42h12"/>',
-  paint:'<path d="M32 8C18 8 8 18 8 30s8 22 20 22c4 0 4-4 2-6s0-6 4-6h8c8 0 14-4 14-12C56 16 46 8 32 8z"/><circle cx="22" cy="26" r="3"/><circle cx="34" cy="20" r="3"/><circle cx="44" cy="28" r="3"/>'
+const IC = {   // pictures on the center's colour: white shapes, darker details
+  wind:'<rect x="19" y="5" width="26" height="40" rx="5" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="3.5"/><path d="M26 40c0-4 3-4 3-8s-3-4-3-8M38 40c0-4 3-4 3-8s-3-4-3-8" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="32" cy="14" r="5" fill="#fff"/><rect x="14" y="45" width="36" height="14" rx="4" fill="#fff"/><circle cx="32" cy="52" r="4.5" fill="rgba(0,0,0,.28)"/>',
+  fan:'<rect x="9" y="6" width="22" height="26" rx="6" fill="#fff" transform="rotate(-18 20 19)"/><path d="M22 31 16 58" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><rect x="17" y="28" width="9" height="8" rx="2" fill="rgba(0,0,0,.28)" transform="rotate(-18 21 32)"/><path d="M33 40h8M35 48h7M33 56h8" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".85"/><circle cx="52" cy="48" r="8" fill="#fff"/><circle cx="49.5" cy="45.5" r="2.2" fill="rgba(0,0,0,.18)"/>',
+  wreck:'<path d="M6 60V8h52v52" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 8l-6 22" stroke="#fff" stroke-width="2.6"/><path d="M8 30h16l-2 11a6 6 0 0 1-12 0z" fill="#fff"/><path d="M11 33h10" stroke="rgba(0,0,0,.28)" stroke-width="2.5"/><rect x="36" y="48" width="16" height="10" rx="1.5" fill="#fff"/><rect x="36" y="37" width="16" height="10" rx="1.5" fill="#fff"/><rect x="38" y="26" width="12" height="10" rx="1.5" fill="#fff"/><path d="M27 26l5-3M28 33l6-1" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',
+  marble:'<path d="M8 15l30 8M56 29l-30 8M8 43l30 8" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="12" cy="7" r="5.5" fill="#fff"/><circle cx="50" cy="55" r="6.5" fill="#fff"/><circle cx="48" cy="53" r="2" fill="rgba(0,0,0,.2)"/>',
+  magnet:'<path d="M12 6v16a11 11 0 0 0 22 0V6" stroke="#fff" stroke-width="9" fill="none"/><rect x="7.5" y="4" width="9" height="7" fill="rgba(0,0,0,.3)"/><rect x="29.5" y="4" width="9" height="7" fill="rgba(0,0,0,.3)"/><path d="M38 40l6-3M40 32l5-5" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><path d="M37 50l4-8h12l4 8z" fill="#fff"/><rect x="33" y="48" width="27" height="9" rx="3" fill="#fff"/><circle cx="40" cy="58" r="4" fill="#fff" stroke="rgba(0,0,0,.3)" stroke-width="2.5"/><circle cx="53" cy="58" r="4" fill="#fff" stroke="rgba(0,0,0,.3)" stroke-width="2.5"/>',
+  lego:'<rect x="6" y="30" width="52" height="26" rx="3" fill="#fff"/><rect x="11" y="21" width="10" height="10" rx="2" fill="#fff"/><rect x="27" y="21" width="10" height="10" rx="2" fill="#fff"/><rect x="43" y="21" width="10" height="10" rx="2" fill="#fff"/><path d="M6 31h52" stroke="rgba(0,0,0,.22)" stroke-width="2.5"/><path d="M14 42h14" stroke="rgba(0,0,0,.16)" stroke-width="3" stroke-linecap="round"/>',
+  chain:'<path d="M4 58h56" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><rect x="7" y="26" width="7" height="30" rx="1.5" fill="#fff"/><rect x="19" y="26" width="7" height="30" rx="1.5" fill="#fff" transform="rotate(12 26 56)"/><rect x="31" y="26" width="7" height="30" rx="1.5" fill="#fff" transform="rotate(30 38 56)"/><rect x="43" y="26" width="7" height="30" rx="1.5" fill="#fff" transform="rotate(58 50 56)"/><path d="M8 16h14l-4-4M22 16l-4 4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  making:'<path d="M8 30l24-9 24 9-24 9z" fill="#fff"/><path d="M8 30v20l24 9V39z" fill="#fff" opacity=".85"/><path d="M32 39v20l24-9V30z" fill="#fff" opacity=".6"/><path d="M8 30l-4 8 24 9 4-8z" fill="#fff" opacity=".95"/><circle cx="48" cy="12" r="7" stroke="#fff" stroke-width="4" fill="none"/><path d="M41 12h-8" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+  pvc:'<path d="M12 24h28v30H12zM24 12h28v30H24zM12 24l12-12M40 24l12-12M40 54l12-12M12 54l12-12" stroke="#fff" stroke-width="5" fill="none" stroke-linejoin="round"/><g fill="rgba(0,0,0,.3)" stroke="#fff" stroke-width="2"><circle cx="12" cy="24" r="3.6"/><circle cx="40" cy="24" r="3.6"/><circle cx="12" cy="54" r="3.6"/><circle cx="40" cy="54" r="3.6"/><circle cx="24" cy="12" r="3.6"/><circle cx="52" cy="12" r="3.6"/><circle cx="52" cy="42" r="3.6"/></g>',
+  d3:'<path d="M32 22l20 10-20 10-20-10z" fill="#fff"/><path d="M12 32v18l20 10V42z" fill="#fff" opacity=".82"/><path d="M32 42v18l20-10V32z" fill="#fff" opacity=".6"/><path d="M26 4h12v6l-6 6-6-6z" fill="#fff"/><path d="M32 16v3" stroke="#fff" stroke-width="2.5" stroke-dasharray="1 2"/>',
+  teacher:'<path d="M32 5l7.6 16.3 17.9 2.2-13.2 12.3 3.4 17.7L32 44.8l-15.7 8.7 3.4-17.7L6.5 23.5l17.9-2.2z" fill="#fff"/><circle cx="32" cy="30" r="5" fill="rgba(0,0,0,.2)"/>',
+  flier:'<path d="M6 28a26 22 0 0 1 52 0z" fill="#fff"/><path d="M15 28a8 6 0 0 1 17 0M32 28a8 6 0 0 1 17 0" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2"/><path d="M8 28l20 20M24 28l6 20M40 28l-6 20M56 28L36 48" stroke="#fff" stroke-width="2.4"/><rect x="26" y="47" width="12" height="11" rx="2" fill="#fff"/>',
+  sew:'<path d="M12 52 46 18" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="14" r="6" stroke="#fff" stroke-width="4" fill="none"/><path d="M8 38c10 2 12 14 24 14s12-8 22-6" stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="5 4" stroke-linecap="round"/>',
+  bulb:'<path d="M22 42c-6-4-9-10-9-16a19 19 0 0 1 38 0c0 6-3 12-9 16v4H22z" fill="#fff"/><rect x="23" y="49" width="18" height="5" rx="2" fill="#fff"/><rect x="26" y="56" width="12" height="4" rx="2" fill="#fff"/><path d="M28 40V30l4 4 4-4v10" stroke="rgba(0,0,0,.28)" stroke-width="2.5" fill="none"/>',
+  gear:'<path d="M28 4h8l1.5 7 5.5 2.5 6-4 5.5 5.5-4 6L53 26.5l7 1.5v8l-7 1.5-2.5 5.5 4 6-5.5 5.5-6-4-5.5 2.5-1.5 7h-8l-1.5-7-5.5-2.5-6 4-5.5-5.5 4-6L11 37.5 4 36v-8l7-1.5 2.5-5.5-4-6L15 9.5l6 4 5.5-2.5z" fill="#fff"/><circle cx="32" cy="32" r="9" fill="rgba(0,0,0,.28)"/>',
+  robot:'<rect x="12" y="20" width="40" height="32" rx="7" fill="#fff"/><circle cx="24" cy="34" r="4.5" fill="rgba(0,0,0,.3)"/><circle cx="40" cy="34" r="4.5" fill="rgba(0,0,0,.3)"/><path d="M24 44h16" stroke="rgba(0,0,0,.3)" stroke-width="3" stroke-linecap="round"/><path d="M32 20v-9" stroke="#fff" stroke-width="3.5"/><circle cx="32" cy="9" r="4" fill="#fff"/><rect x="6" y="30" width="6" height="12" rx="2" fill="#fff"/><rect x="52" y="30" width="6" height="12" rx="2" fill="#fff"/>',
+  paint:'<path d="M32 6C17 6 6 17 6 30s9 25 22 25c5 0 5-5 2-7s0-7 5-7h9c9 0 16-5 16-14C60 15 48 6 32 6z" fill="#fff"/><circle cx="20" cy="27" r="4" fill="#EF4444"/><circle cx="31" cy="17" r="4" fill="#2563EB"/><circle cx="44" cy="20" r="4" fill="#F59E0B"/><circle cx="48" cy="32" r="4" fill="#16A34A"/>'
 };
-function icSvg(k){ return '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[k] || IC.bulb) + '</svg>'; }
+function icSvg(k){ return '<svg viewBox="0 0 64 64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[k] || IC.bulb) + '</svg>'; }
 const ICON_COLORS = {wind:'#0EA5E9', marble:'#8B5CF6', wreck:'#EF4444', fan:'#14B8A6', magnet:'#DB2777', lego:'#E11D48', chain:'#F59E0B', making:'#EE6400', pvc:'#64748B', d3:'#2563EB', teacher:'#CA8A04', flier:'#0891B2', sew:'#C026D3', bulb:'#EAB308', gear:'#475569', robot:'#0D9488', paint:'#9333EA'};
 /* this year's centers (focus questions from the lesson plans and center signs) */
 const CENTERS = [
-  {id:'wind',    icon:'wind',    en:'Wind Tube',       zh:'风洞',        q:'Is the air pushing or pulling? Guess first: float, fly out or fall?', qz:'风在推还是在拉？先猜一猜：飘着、飞出去，还是掉下来？'},
-  {id:'fan',     icon:'fan',     en:'Fan Racer',       zh:'扇子推球',    q:'How can you make the ball go farther? What will you change?', qz:'怎样让球走得更远？你要改什么？'},
-  {id:'wreck',   icon:'wreck',   en:'Wrecking Ball',   zh:'破坏球',      q:'Pull or push first? What will you put inside this time?', qz:'先拉还是先推？这次你要在里面放什么？'},
-  {id:'marble',  icon:'marble',  en:'Marble Run',      zh:'弹珠轨道',    q:'What makes the marble start moving? How can you make it turn?', qz:'是什么让弹珠开始动？怎样让它转弯？'},
-  {id:'magnet',  icon:'magnet',  en:'Magnet Maze',     zh:'磁铁迷宫',    q:'Which way is the magnet pulling? Where does it get stuck?', qz:'磁铁往哪边拉？小车在哪里卡住了？'},
-  {id:'lego',    icon:'lego',    en:'LEGO',            zh:'乐高',        q:'What will you build? How can you make it stronger?', qz:'你要搭什么？怎样让它更牢固？'},
-  {id:'chain',   icon:'chain',   en:'Chain Reactions', zh:'连锁反应',    q:'What starts it moving? Where does it stop? Why?', qz:'是什么让它开始动？它在哪里停了？为什么？'},
-  {id:'making',  icon:'making',  en:'Making',          zh:'制作',        q:'Does it hold together? Does it do what you planned?', qz:'它牢固吗？它和你的计划一样吗？'},
-  {id:'pvc',     icon:'pvc',     en:'PVC Pipes',       zh:'PVC 管',      q:'Does it stand by itself? Does it stay up when you sit in it?', qz:'它能自己站住吗？坐进去还站得住吗？'},
-  {id:'d3',      icon:'d3',      en:'3D Design',       zh:'3D 设计',     q:'Is it one piece? Does it sit flat? Does it fit in 10 × 10 cm?', qz:'是一个整体吗？平放在底面上吗？在 10 × 10 厘米以内吗？'},
-  {id:'teacher', icon:'teacher', en:'Teacher Table',   zh:'老师活动台',  q:'Try a mini-project: paper catapult, pop-up or linkage.', qz:'试一个小项目：纸弹射器、立体卡片或连杆。'},
-  {id:'flier',   icon:'flier',   en:'Flier Table',     zh:'飞行物制作台', q:'What will it do? Test it at the wind tube!', qz:'它会怎么飞？拿到风洞去试一试！'}
+  {id:'wind',    icon:'wind',    en:'Wind Tube',       zh:'风洞',        q:'Is the air pushing or pulling? Guess first: float, fly out or fall?', qz:'风在推还是在拉？先猜一猜：飘着、飞出去，还是掉下来？',
+             d:"Put a paper helicopter, a parachute or a pom-pom in the tube. The fan pushes air up. Guess first, then watch! Only a teacher changes the fan speed.", dz:"把纸螺旋桨、降落伞或小绒球放进风洞。风扇把空气往上推。先猜一猜，再看一看！只有老师可以调风扇速度。"},
+  {id:'fan',     icon:'fan',     en:'Fan Racer',       zh:'扇子推球',    q:'How can you make the ball go farther? What will you change?', qz:'怎样让球走得更远？你要改什么？',
+             d:"Clip a material into your fan handle. Wave it to push the ping-pong ball down the track to FINISH.", dz:"把一种材料夹在扇子柄上。扇一扇，把乒乓球推到终点。"},
+  {id:'wreck',   icon:'wreck',   en:'Wrecking Ball',   zh:'破坏球',      q:'Pull or push first? What will you put inside this time?', qz:'先拉还是先推？这次你要在里面放什么？',
+             d:"Choose what to put in the bag. Pull it back, then 1, 2, 3, let go! Does the tower fall?", dz:"选一些东西放进袋子里。往后拉，1、2、3，放手！塔倒了吗？"},
+  {id:'marble',  icon:'marble',  en:'Marble Run',      zh:'弹珠轨道',    q:'What makes the marble start moving? How can you make it turn?', qz:'是什么让弹珠开始动？怎样让它转弯？',
+             d:"Stick pieces on the board to make a path. Drop a marble at the top and watch it roll.", dz:"把轨道块贴在板上，搭一条路。从上面放弹珠，看它滚下来。"},
+  {id:'magnet',  icon:'magnet',  en:'Magnet Maze',     zh:'磁铁迷宫',    q:'Which way is the magnet pulling? Where does it get stuck?', qz:'磁铁往哪边拉？小车在哪里卡住了？',
+             d:"Build a maze, roads or a tunnel on the LEGO board. Drive your car with a magnet.", dz:"在乐高板上搭迷宫、马路或隧道。用磁铁开你的小车。"},
+  {id:'lego',    icon:'lego',    en:'LEGO',            zh:'乐高',        q:'What will you build? How can you make it stronger?', qz:'你要搭什么？怎样让它更牢固？',
+             d:"Build anything you like on the LEGO wall or a baseplate.", dz:"在乐高墙或底板上，搭你想搭的东西。"},
+  {id:'chain',   icon:'chain',   en:'Chain Reactions', zh:'连锁反应',    q:'What starts it moving? Where does it stop? Why?', qz:'是什么让它开始动？它在哪里停了？为什么？',
+             d:"Line up the blocks so one push knocks them all down, one after another.", dz:"把积木排好，推一下，让它们一个接一个倒下。"},
+  {id:'making',  icon:'making',  en:'Making',          zh:'制作',        q:'Does it hold together? Does it do what you planned?', qz:'它牢固吗？它和你的计划一样吗？',
+             d:"Make your own idea with cardboard, tape and craft materials.", dz:"用纸板、胶带和手工材料，做你自己的点子。"},
+  {id:'pvc',     icon:'pvc',     en:'PVC Pipes',       zh:'PVC 管',      q:'Does it stand by itself? Does it stay up when you sit in it?', qz:'它能自己站住吗？坐进去还站得住吗？',
+             d:"Join pipes and connectors to build a frame, a chair or a fort.", dz:"用管子和接头搭框架、椅子或小房子。"},
+  {id:'d3',      icon:'d3',      en:'3D Design',       zh:'3D 设计',     q:'Is it one piece? Does it sit flat? Does it fit in 10 × 10 cm?', qz:'是一个整体吗？平放在底面上吗？在 10 × 10 厘米以内吗？',
+             d:"Design something in Tinkercad. Check it, then add it to the print list.", dz:"在 Tinkercad 里设计一个东西。检查好，再加到打印清单上。"},
+  {id:'teacher', icon:'teacher', en:'Teacher Table',   zh:'老师活动台',  q:'How does it move? What will you change?', qz:'它是怎么动的？你要改什么？',
+             d:"Make a mini-project with a teacher: a paper catapult, a pop-up card or a linkage.", dz:"和老师一起做小项目：纸弹射器、立体卡片或连杆。"},
+  {id:'flier',   icon:'flier',   en:'Flier Table',     zh:'飞行物制作台', q:'What will it do? Test it at the wind tube!', qz:'它会怎么飞？拿到风洞去试一试！',
+             d:"Make something that flies: a paper helicopter, a parachute or a glider.", dz:"做一个会飞的东西：纸螺旋桨、降落伞或滑翔机。"}
 ];
 /* sets: the centers of one lesson, with that lesson's own question where it differs */
 const CENTER_SETS = [
@@ -1773,11 +1813,11 @@ function renderCenters(){
   if (!n){ const e = document.createElement('div'); e.className = 'c-empty'; e.textContent = 'Tap "Today\'s centers" to choose.'; g.append(e); }
   list.forEach(it => {
     const c = centerById(it.id);
-    const d = document.createElement('div'); d.className = 'ccard'; d.style.setProperty('--cc', ICON_COLORS[c.icon] || '#EE6400');
-    const hd = document.createElement('div'); hd.className = 'hd'; hd.innerHTML = '<div class="ic">' + icSvg(c.icon) + '</div>';
-    const names = document.createElement('div'); hd.append(names); d.append(hd);
+    const d = document.createElement('button'); d.type = 'button'; d.className = 'ccard'; d.style.setProperty('--cc', ICON_COLORS[c.icon] || '#EE6400');
+    d.innerHTML = '<div class="ic">' + icSvg(c.icon) + '</div>';
     const add = (box, cls, txt) => { if (txt){ const e = document.createElement('div'); e.className = cls; e.textContent = txt; box.append(e); } };
-    add(names, 'nm', c.en); add(names, 'nz', c.zh); add(d, 'q', it.q); add(d, 'qz', it.qz);
+    add(d, 'nm', c.en); add(d, 'nz', c.zh);
+    d.addEventListener('click', () => openCenter(c, it));
     g.append(d);
   });
   const m = making.cmax || 0;
@@ -1786,6 +1826,18 @@ function renderCenters(){
   const ol = $('cRuleList'); ol.replaceChildren();
   rules.forEach(([en, zh]) => { const li = document.createElement('li'); li.textContent = en; const z = document.createElement('span'); z.className = 'zh'; z.textContent = zh; li.append(z); ol.append(li); });
 }
+
+/* tap a center card: big pop-up with what to do there and the focus question */
+function openCenter(c, it){
+  const col = ICON_COLORS[c.icon] || '#EE6400';
+  $('cdIc').style.background = col; $('cdIc').innerHTML = icSvg(c.icon); $('cDetail').style.setProperty('--cc', col);
+  const set = (id, txt) => { $(id).textContent = txt || ''; $(id).hidden = !txt; };
+  set('cdName', c.en); set('cdNameZh', c.zh); set('cdDesc', c.d); set('cdDescZh', c.dz); set('cdQ', it.q); set('cdQZh', it.qz);
+  $('cdQBox').hidden = !it.q;
+  $('cDetail').hidden = false;
+}
+$('cdClose').addEventListener('click', () => { $('cDetail').hidden = true; });
+$('cDetail').addEventListener('click', e => { if (e.target === $('cDetail')) $('cDetail').hidden = true; });
 
 /* centers picker */
 let caIcon = 'bulb';
@@ -1841,10 +1893,10 @@ function renderCPicker(){
 $('caBtn').addEventListener('click', () => {
   const en = $('caName').value.trim(), q = $('caQ').value.trim(), m = $('caMsg');
   if (!en){ m.className = 'msg err'; m.textContent = 'Type the center name in English first.'; return; }
-  const c = {id:'myc:' + Date.now(), icon:caIcon, en, zh:$('caNameZh').value.trim(), q, qz:$('caQZh').value.trim()};
+  const c = {id:'myc:' + Date.now(), icon:caIcon, en, zh:$('caNameZh').value.trim(), q, qz:$('caQZh').value.trim(), d:$('caD').value.trim(), dz:$('caDZh').value.trim()};
   cfg.myCenters = (cfg.myCenters||[]).concat([c]); save();
   making.centers = (making.centers||[]).concat([{id:c.id, q:c.q, qz:c.qz}]); touch();
-  ['caName','caNameZh','caQ','caQZh'].forEach(id => $(id).value = '');
+  ['caName','caNameZh','caQ','caQZh','caD','caDZh'].forEach(id => $(id).value = '');
   m.className = 'msg ok'; m.textContent = 'Added to the library and to today\'s centers.';
   renderCPicker();
 });
