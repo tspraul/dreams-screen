@@ -343,8 +343,10 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .cd-ic svg{width:74%;height:74%}
 .cd-txt h2{margin:0 0 2vh;font-size:4.4vw;font-weight:900;line-height:1}
 .cd-txt h2 .zh{margin-left:1vw;font-size:.7em}
-.cd-d{margin:0;font-size:2.4vw;font-weight:700;line-height:1.3}
-.cd-dz{margin:1vh 0 0;font-size:2vw;font-weight:700;line-height:1.35}
+.cd-list{margin:0;padding-left:2.2vw;display:flex;flex-direction:column;gap:1.4vh}
+.cd-list li{font-size:2.3vw;font-weight:800;line-height:1.15}
+.cd-list li::marker{color:var(--cc)}
+.cd-list li .zh{display:block;font-size:1.7vw;font-weight:700;margin-top:.2vh}
 .cd-q{margin-top:3.5vh;border-top:3px solid var(--line);padding-top:2.5vh}
 .cd-ql{font-size:1.5vw;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .cd-ql .zh{margin-left:.6vw;text-transform:none}
@@ -433,11 +435,11 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   <div class="c-head" id="cHead">
     <div class="t">
       <button class="c-title" id="cTitle" type="button">Today's centers<span class="zh">今天的活动区</span></button>
-      <div class="c-cycle">At every center: <b class="ct">THINK</b> what you will try, <b class="cm">MAKE</b> it, <b class="ci">IMPROVE</b> it.</div>
-      <div class="c-cycle zh">每个活动区：<b class="ct">想一想</b>你要试什么，<b class="cm">做一做</b>，<b class="ci">改一改</b>。</div>
+      <div class="c-cycle"><b class="ct">THINK</b> what you will try, <b class="cm">MAKE</b> it, <b class="ci">IMPROVE</b> it.</div>
+      <div class="c-cycle zh"><b class="ct">想一想</b>你要试什么，<b class="cm">做一做</b>，<b class="ci">改一改</b>。</div>
     </div>
     <div class="c-tmi" aria-hidden="true">
-      <span class="t">Think<i>想</i></span><b>→</b><span class="m">Make<i>做</i></span><b>→</b><span class="i">Improve<i>改</i></span><b class="back">↺</b>
+      <span class="t">Think<i>想</i></span><b>⇄</b><span class="m">Make<i>做</i></span><b>⇄</b><span class="i">Improve<i>改</i></span>
     </div>
     <button class="c-rulebtn" id="cRuleBtn" type="button" aria-label="Center rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10l1.5 1.5 3-3M8.5 16l1.5 1.5 3-3M15 11h1.5M15 17h1.5"/></svg></button>
   </div>
@@ -565,8 +567,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
     <div class="cd-ic" id="cdIc"></div>
     <div class="cd-txt">
       <h2><span id="cdName"></span> <span class="zh" id="cdNameZh"></span></h2>
-      <p class="cd-d" id="cdDesc"></p>
-      <p class="cd-dz zh" id="cdDescZh"></p>
+      <ul class="cd-list" id="cdList"></ul>
       <div class="cd-q" id="cdQBox">
         <div class="cd-ql">Focus question <span class="zh">问题</span></div>
         <p id="cdQ"></p>
@@ -1767,42 +1768,60 @@ const ICON_COLORS = {wind:'#0EA5E9', marble:'#8B5CF6', wreck:'#EF4444', fan:'#14
 /* this year's centers (focus questions from the lesson plans and center signs) */
 const CENTERS = [
   {id:'wind',    icon:'wind',    en:'Wind Tube',       zh:'风洞',        q:'Is the air pushing or pulling? Guess first: float, fly out or fall?', qz:'风在推还是在拉？先猜一猜：飘着、飞出去，还是掉下来？',
-             d:"Put a paper helicopter, a parachute or a pom-pom in the tube. The fan pushes air up. Guess first, then watch! Only a teacher changes the fan speed.", dz:"把纸螺旋桨、降落伞或小绒球放进风洞。风扇把空气往上推。先猜一猜，再看一看！只有老师可以调风扇速度。"},
+             d:["Put a helicopter, parachute or pom-pom in the tube.", "Guess first: float, fly out or fall?", "Watch what the air does.", "Only a teacher changes the fan speed."],
+             dz:["把螺旋桨、降落伞或小绒球放进风洞。", "先猜：飘着、飞出去，还是掉下来？", "看看风做了什么。", "只有老师可以调风扇速度。"]},
   {id:'fan',     icon:'fan',     en:'Fan Racer',       zh:'扇子推球',    q:'How can you make the ball go farther? What will you change?', qz:'怎样让球走得更远？你要改什么？',
-             d:"Clip a material into your fan handle. Wave it to push the ping-pong ball down the track to FINISH.", dz:"把一种材料夹在扇子柄上。扇一扇，把乒乓球推到终点。"},
+             d:["Clip a material into your fan.", "Wave it to push the ball.", "Get the ball to FINISH.", "Try a different material."],
+             dz:["把一种材料夹在扇子上。", "扇一扇，推动小球。", "把球推到终点。", "换一种材料试一试。"]},
   {id:'wreck',   icon:'wreck',   en:'Wrecking Ball',   zh:'破坏球',      q:'Pull or push first? What will you put inside this time?', qz:'先拉还是先推？这次你要在里面放什么？',
-             d:"Choose what to put in the bag. Pull it back, then 1, 2, 3, let go! Does the tower fall?", dz:"选一些东西放进袋子里。往后拉，1、2、3，放手！塔倒了吗？"},
+             d:["Choose what goes in the bag.", "Pull it back.", "1, 2, 3, let go!", "Did the tower fall?"],
+             dz:["选东西放进袋子。", "往后拉。", "1、2、3，放手！", "塔倒了吗？"]},
   {id:'marble',  icon:'marble',  en:'Marble Run',      zh:'弹珠轨道',    q:'What makes the marble start moving? How can you make it turn?', qz:'是什么让弹珠开始动？怎样让它转弯？',
-             d:"Stick pieces on the board to make a path. Drop a marble at the top and watch it roll.", dz:"把轨道块贴在板上，搭一条路。从上面放弹珠，看它滚下来。"},
+             d:["Stick pieces on the board.", "Drop a marble at the top.", "Watch where it rolls.", "Change a piece and try again."],
+             dz:["把轨道块贴在板上。", "从上面放弹珠。", "看它滚到哪里。", "换一块，再试一次。"]},
   {id:'magnet',  icon:'magnet',  en:'Magnet Maze',     zh:'磁铁迷宫',    q:'Which way is the magnet pulling? Where does it get stuck?', qz:'磁铁往哪边拉？小车在哪里卡住了？',
-             d:"Build a maze, roads or a tunnel on the LEGO board. Drive your car with a magnet.", dz:"在乐高板上搭迷宫、马路或隧道。用磁铁开你的小车。"},
+             d:["Build a maze, road or tunnel.", "Drive your car with a magnet.", "Where does it get stuck?", "Change a wall and try again."],
+             dz:["搭迷宫、马路或隧道。", "用磁铁开小车。", "它在哪里卡住了？", "改一面墙，再试一次。"]},
   {id:'lego',    icon:'lego',    en:'LEGO',            zh:'乐高',        q:'What will you build? How can you make it stronger?', qz:'你要搭什么？怎样让它更牢固？',
-             d:"Build anything you like on the LEGO wall or a baseplate.", dz:"在乐高墙或底板上，搭你想搭的东西。"},
+             d:["Build on the wall or a baseplate.", "Test it: is it strong?", "Make it better."],
+             dz:["在乐高墙或底板上搭。", "试一试：牢固吗？", "把它做得更好。"]},
   {id:'chain',   icon:'chain',   en:'Chain Reactions', zh:'连锁反应',    q:'What starts it moving? Where does it stop? Why?', qz:'是什么让它开始动？它在哪里停了？为什么？',
-             d:"Line up the blocks so one push knocks them all down, one after another.", dz:"把积木排好，推一下，让它们一个接一个倒下。"},
+             d:["Line up the blocks.", "Give the first one a push.", "Do they all fall?", "Fix the gap and try again."],
+             dz:["把积木排好。", "推第一块。", "都倒了吗？", "修好空隙，再试一次。"]},
   {id:'making',  icon:'making',  en:'Making',          zh:'制作',        q:'Does it hold together? Does it do what you planned?', qz:'它牢固吗？它和你的计划一样吗？',
-             d:"Make your own idea with cardboard, tape and craft materials.", dz:"用纸板、胶带和手工材料，做你自己的点子。"},
+             d:["Plan your idea.", "Use cardboard, tape and craft materials.", "Check it: does it hold together?"],
+             dz:["想好你的点子。", "用纸板、胶带和手工材料。", "检查：它牢固吗？"]},
   {id:'pvc',     icon:'pvc',     en:'PVC Pipes',       zh:'PVC 管',      q:'Does it stand by itself? Does it stay up when you sit in it?', qz:'它能自己站住吗？坐进去还站得住吗？',
-             d:"Join pipes and connectors to build a frame, a chair or a fort.", dz:"用管子和接头搭框架、椅子或小房子。"},
+             d:["Join pipes and connectors.", "Build a frame, chair or fort.", "Does it stand by itself?"],
+             dz:["把管子和接头连起来。", "搭框架、椅子或小房子。", "它能自己站住吗？"]},
   {id:'d3',      icon:'d3',      en:'3D Design',       zh:'3D 设计',     q:'Is it one piece? Does it sit flat? Does it fit in 10 × 10 cm?', qz:'是一个整体吗？平放在底面上吗？在 10 × 10 厘米以内吗？',
-             d:"Design something in Tinkercad. Check it, then add it to the print list.", dz:"在 Tinkercad 里设计一个东西。检查好，再加到打印清单上。"},
+             d:["Design in Tinkercad.", "One piece, flat on the bottom.", "Fits in 10 \u00d7 10 cm.", "Add it to the print list."],
+             dz:["在 Tinkercad 里设计。", "一个整体，底面平。", "在 10 × 10 厘米以内。", "加到打印清单上。"]},
   {id:'teacher', icon:'teacher', en:'Teacher Table',   zh:'老师活动台',  q:'How does it move? What will you change?', qz:'它是怎么动的？你要改什么？',
-             d:"Make a mini-project with a teacher: a paper catapult, a pop-up card or a linkage.", dz:"和老师一起做小项目：纸弹射器、立体卡片或连杆。"},
+             d:["Make a mini-project with a teacher.", "Paper catapult, pop-up card or linkage.", "Test it, then change one thing."],
+             dz:["和老师一起做小项目。", "纸弹射器、立体卡片或连杆。", "试一试，再改一个地方。"]},
   {id:'flier',   icon:'flier',   en:'Flier Table',     zh:'飞行物制作台', q:'What will it do? Test it at the wind tube!', qz:'它会怎么飞？拿到风洞去试一试！',
-             d:"Make something that flies: a paper helicopter, a parachute or a glider.", dz:"做一个会飞的东西：纸螺旋桨、降落伞或滑翔机。"},
+             d:["Make something that flies.", "Helicopter, parachute or glider.", "Test it at the wind tube."],
+             dz:["做一个会飞的东西。", "螺旋桨、降落伞或滑翔机。", "拿到风洞试一试。"]},
   /* grade 2 coding and robotics (When This Happens, 2.7) */
-  {id:"events", icon:"cards", en:"Event Cards", zh:"事件卡", q:"Flip a When card and a Then card. Act it out!", qz:"翻一张“当”卡和一张“就”卡，演出来！",
-             d:"Flip the top card on the blue When pile and on the orange Then pile, and act them out. Then make your own cards on the blank ones. At most 6.", dz:"翻开蓝色“当”卡和橙色“就”卡最上面的一张，演出来。再在空白卡上做你自己的卡。最多 6 人。"},
+  {id:"events", icon:"cards", en:"Event Cards", zh:"事件卡", q:"What's the when? What's the then? Can you make your own pair?", qz:"“当”是什么？“就”是什么？你能自己做一对吗？",
+             d:["Flip a blue When card.", "Flip an orange Then card.", "Act it out!", "Make your own cards.", "At most 6."],
+             dz:["翻一张蓝色“当”卡。", "翻一张橙色“就”卡。", "演出来！", "做你自己的卡。", "最多 6 人。"]},
   {id:"cubelets", icon:"cubes", en:"Cubelets", zh:"魔方机器人", q:"What makes it start? What makes it stop?", qz:"是什么让它开始？是什么让它停下？",
-             d:"Snap together the gray Battery, the black Brightness block and the clear Drive block. It drives when it's bright and stops when it's dark. Then try a different clear block. At most 4.", dz:"把灰色电池块、黑色亮度块和透明的驱动块拼在一起。亮的时候它会走，暗的时候它会停。再试一试别的透明块。最多 4 人。"},
+             d:["Snap Battery + Brightness + Drive.", "Bright: it drives. Dark: it stops.", "Try a different clear block.", "At most 4."],
+             dz:["拼起电池块、亮度块和驱动块。", "亮：它走。暗：它停。", "换一块透明块试一试。", "最多 4 人。"]},
   {id:"microbit", icon:"microbit", en:"micro:bit", zh:"micro:bit", q:"What will happen when you press A now?", qz:"现在按 A 会发生什么？",
-             d:"Draw your A and B pictures on a picture card. Click the lights to match, download, and press A and B to test. Pass the mouse after every download. At most 4.", dz:"在图卡上画好 A 和 B 的图案。点亮灯来配对，下载，再按 A 和 B 试一试。每次下载后把鼠标传给下一个人。最多 4 人。"},
+             d:["Draw your A and B pictures.", "Click the lights to match.", "Download, then press A and B.", "Pass the mouse after each download.", "At most 4."],
+             dz:["画好 A 和 B 的图案。", "点亮灯来配对。", "下载，再按 A 和 B。", "每次下载后传鼠标。", "最多 4 人。"]},
   {id:"osmo", icon:"tablet", en:"Osmo Coding", zh:"Osmo 编程", q:"What did Awbie do? What did you want?", qz:"Awbie 做了什么？你想让它做什么？",
-             d:"Play Coding Awbie: line up the blocks to get the strawberries. If it doesn't work, change one block and try again. At most 3.", dz:"玩 Coding Awbie：排好积木块去拿草莓。如果不成功，换一块再试一次。最多 3 人。"},
+             d:["Line up blocks to get the strawberries.", "Press play and watch Awbie.", "Not working? Change one block.", "At most 3."],
+             dz:["排好积木块去拿草莓。", "按开始，看 Awbie。", "不成功？换一块。", "最多 3 人。"]},
   {id:"dash", icon:"dash", en:"Dash", zh:"Dash 机器人", q:"What's the when? What's the then?", qz:"“当”是什么？“就”是什么？",
-             d:"Tap Start and put your hand in front of Dash. What does it do? Change the move or the sound, then test again. At most 4.", dz:"点开始，把手放在 Dash 前面。它会做什么？换一个动作或声音，再试一次。最多 4 人。"},
+             d:["Tap Start.", "Put your hand in front of Dash.", "Change the move or the sound.", "Test again.", "At most 4."],
+             dz:["点开始。", "把手放在 Dash 前面。", "换一个动作或声音。", "再试一次。", "最多 4 人。"]},
   {id:"reacting", icon:"react", en:"Reacting Machine", zh:"反应机器", q:"What's the when? What's the then?", qz:"“当”是什么？“就”是什么？",
-             d:"Build a machine with one when and one then, like: pull a string, then a flag goes up. Plan it on a card first. Stuck? Take an idea card. At most 6.", dz:"做一个机器，有一个“当”和一个“就”，比如：拉绳子，旗子就升起来。先在卡上画计划。没主意？拿一张点子卡。最多 6 人。"}
+             d:["Plan one when and one then.", "Example: pull a string, a flag goes up.", "Build it and test it.", "Stuck? Take an idea card.", "At most 6."],
+             dz:["计划一个“当”和一个“就”。", "比如：拉绳子，旗子升起来。", "做出来，试一试。", "没主意？拿一张点子卡。", "最多 6 人。"]}
 ];
 /* sets: the centers of one lesson, with that lesson's own question where it differs */
 const CENTER_SETS = [
@@ -1862,7 +1881,10 @@ function openCenter(c, it){
   const col = ICON_COLORS[c.icon] || '#EE6400';
   $('cdIc').style.background = col; $('cdIc').innerHTML = icSvg(c.icon); $('cDetail').style.setProperty('--cc', col);
   const set = (id, txt) => { $(id).textContent = txt || ''; $(id).hidden = !txt; };
-  set('cdName', c.en); set('cdNameZh', c.zh); set('cdDesc', c.d); set('cdDescZh', c.dz); set('cdQ', it.q); set('cdQZh', it.qz);
+  set('cdName', c.en); set('cdNameZh', c.zh); set('cdQ', it.q); set('cdQZh', it.qz);
+  const en = [].concat(c.d || []), zh = [].concat(c.dz || []), ul = $('cdList'); ul.replaceChildren();   // bullets, Chinese under each
+  en.forEach((t, i) => { const li = document.createElement('li'); li.textContent = t; if (zh[i]){ const z = document.createElement('span'); z.className = 'zh'; z.textContent = zh[i]; li.append(z); } ul.append(li); });
+  ul.hidden = !en.length;
   $('cdQBox').hidden = !it.q;
   $('cDetail').hidden = false;
 }

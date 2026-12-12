@@ -96,7 +96,7 @@ A second screen for the making part of a lesson. It shows **today's question**, 
 
 ### Centers (lesson screen)
 
-For a centers session, tap **Centers** at the top of the timer panel (tap **Question** to go back). The screen shows each center as a big picture with its name, in English and Chinese. **Tap a center** to show it full screen with what to do there and its focus question; tap **Close** (or outside the box) to go back. The centers sit under "At every center: THINK what you will try, MAKE it, IMPROVE it." The small clipboard button (top right) opens the center rules full screen; tap **Close** to go back. The timer, music, Snap and clean-up work the same.
+For a centers session, tap **Centers** at the top of the timer panel (tap **Question** to go back). The screen shows each center as a big picture with its name, in English and Chinese. **Tap a center** to show it full screen with a few "what to do" bullets and its focus question; tap **Close** (or outside the box) to go back. The top bar says "THINK what you will try, MAKE it, IMPROVE it." with the Think ⇄ Make ⇄ Improve circles. The small clipboard button (top right) opens the center rules full screen; tap **Close** to go back. The timer, music, Snap and clean-up work the same.
 
 - **Choose the centers:** tap **Today's centers** → tap a set (K.14 Push/Pull Choice Day, K.10, G1 1.1, G1 1.3, G2 2.5, G2 When This Happens (coding)), or tap centers in the library to add or remove them. They show in the order you tap them.
 - **Children per center:** pick a number (K.14 starts at 2) or No limit. It shows in the rule at the top.
