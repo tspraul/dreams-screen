@@ -301,10 +301,16 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .c-head .t{display:flex;flex-direction:column;gap:.4vh;flex:1;min-width:0}
 .c-title{border:0;background:transparent;color:var(--ink);padding:0;text-align:left;font-size:2.2vw;font-weight:900;line-height:1.05}
 .c-title .zh{margin-left:1vw;font-size:.75em}
-.c-cycle{font-size:2vw;font-weight:800;line-height:1.2}
-.c-cycle.zh{font-size:1.6vw;color:var(--zh)}
+.c-cycle{font-size:1.8vw;font-weight:800;line-height:1.2}
+.c-cycle.zh{font-size:1.45vw;color:var(--zh)}
 .c-cycle b{font-weight:900}
 .c-cycle .ct{color:var(--think-l)}.c-cycle .cm{color:var(--make-l)}.c-cycle .ci{color:var(--improve-l)}
+.c-tmi{flex:none;display:flex;align-items:center;gap:.5vw;align-self:center}
+.c-tmi span{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.4vw;height:5.4vw;border-radius:50%;color:#fff;font-size:1.05vw;font-weight:900;line-height:1.1}
+.c-tmi span i{font-style:normal;font-size:1vw;font-weight:700;opacity:.9}
+.c-tmi .t{background:var(--think)}.c-tmi .m{background:var(--make)}.c-tmi .i{background:var(--improve)}
+.c-tmi b{font-size:1.4vw;color:var(--muted)}
+.c-tmi b.back{font-size:2.6vw;color:var(--improve-l);margin-left:.2vw}
 .c-rulebtn{flex:none;width:7vh;height:7vh;border-radius:50%;border:2px solid var(--line);background:#25104A;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0;align-self:flex-start}
 .c-rulebtn svg{width:58%;height:58%}
 .crules{z-index:18}
@@ -327,8 +333,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .ccard:active{transform:scale(.97)}
 .ccard .ic{height:62%;max-height:24vh;aspect-ratio:1;flex:none;border-radius:50%;background:var(--cc);display:flex;align-items:center;justify-content:center;margin-bottom:1vh}
 .ccard .ic svg{width:74%;height:74%}
-.ccard .nm{font-size:2.4vw;font-weight:900;line-height:1.05}
-.ccard .nz{font-size:1.9vw;font-weight:700;color:var(--zh);line-height:1.15}
+.ccard .nm{font-size:2.1vw;font-weight:900;line-height:1.05;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ccard .nz{white-space:nowrap;font-size:1.7vw;font-weight:700;color:var(--zh);line-height:1.15}
 .c-grid.n7 .ccard .nm,.c-grid.n8 .ccard .nm,.c-grid.n9 .ccard .nm{font-size:1.9vw}
 .c-grid.n7 .ccard .nz,.c-grid.n8 .ccard .nz,.c-grid.n9 .ccard .nz{font-size:1.5vw}
 .cdetail{z-index:18;background:rgba(20,6,40,.92)}
@@ -429,6 +435,9 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
       <button class="c-title" id="cTitle" type="button">Today's centers<span class="zh">今天的活动区</span></button>
       <div class="c-cycle">At every center: <b class="ct">THINK</b> what you will try, <b class="cm">MAKE</b> it, <b class="ci">IMPROVE</b> it.</div>
       <div class="c-cycle zh">每个活动区：<b class="ct">想一想</b>你要试什么，<b class="cm">做一做</b>，<b class="ci">改一改</b>。</div>
+    </div>
+    <div class="c-tmi" aria-hidden="true">
+      <span class="t">Think<i>想</i></span><b>→</b><span class="m">Make<i>做</i></span><b>→</b><span class="i">Improve<i>改</i></span><b class="back">↺</b>
     </div>
     <button class="c-rulebtn" id="cRuleBtn" type="button" aria-label="Center rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10l1.5 1.5 3-3M8.5 16l1.5 1.5 3-3M15 11h1.5M15 17h1.5"/></svg></button>
   </div>
@@ -1744,10 +1753,17 @@ const IC = {   // pictures on the center's colour: white shapes, darker details
   bulb:'<path d="M22 42c-6-4-9-10-9-16a19 19 0 0 1 38 0c0 6-3 12-9 16v4H22z" fill="#fff"/><rect x="23" y="49" width="18" height="5" rx="2" fill="#fff"/><rect x="26" y="56" width="12" height="4" rx="2" fill="#fff"/><path d="M28 40V30l4 4 4-4v10" stroke="rgba(0,0,0,.28)" stroke-width="2.5" fill="none"/>',
   gear:'<path d="M28 4h8l1.5 7 5.5 2.5 6-4 5.5 5.5-4 6L53 26.5l7 1.5v8l-7 1.5-2.5 5.5 4 6-5.5 5.5-6-4-5.5 2.5-1.5 7h-8l-1.5-7-5.5-2.5-6 4-5.5-5.5 4-6L11 37.5 4 36v-8l7-1.5 2.5-5.5-4-6L15 9.5l6 4 5.5-2.5z" fill="#fff"/><circle cx="32" cy="32" r="9" fill="rgba(0,0,0,.28)"/>',
   robot:'<rect x="12" y="20" width="40" height="32" rx="7" fill="#fff"/><circle cx="24" cy="34" r="4.5" fill="rgba(0,0,0,.3)"/><circle cx="40" cy="34" r="4.5" fill="rgba(0,0,0,.3)"/><path d="M24 44h16" stroke="rgba(0,0,0,.3)" stroke-width="3" stroke-linecap="round"/><path d="M32 20v-9" stroke="#fff" stroke-width="3.5"/><circle cx="32" cy="9" r="4" fill="#fff"/><rect x="6" y="30" width="6" height="12" rx="2" fill="#fff"/><rect x="52" y="30" width="6" height="12" rx="2" fill="#fff"/>',
-  paint:'<path d="M32 6C17 6 6 17 6 30s9 25 22 25c5 0 5-5 2-7s0-7 5-7h9c9 0 16-5 16-14C60 15 48 6 32 6z" fill="#fff"/><circle cx="20" cy="27" r="4" fill="#EF4444"/><circle cx="31" cy="17" r="4" fill="#2563EB"/><circle cx="44" cy="20" r="4" fill="#F59E0B"/><circle cx="48" cy="32" r="4" fill="#16A34A"/>'
+  paint:'<path d="M32 6C17 6 6 17 6 30s9 25 22 25c5 0 5-5 2-7s0-7 5-7h9c9 0 16-5 16-14C60 15 48 6 32 6z" fill="#fff"/><circle cx="20" cy="27" r="4" fill="#EF4444"/><circle cx="31" cy="17" r="4" fill="#2563EB"/><circle cx="44" cy="20" r="4" fill="#F59E0B"/><circle cx="48" cy="32" r="4" fill="#16A34A"/>',
+
+  cards:'<rect x="6" y="14" width="24" height="34" rx="4" fill="#fff" transform="rotate(-10 18 31)"/><rect x="32" y="14" width="24" height="34" rx="4" fill="#fff" transform="rotate(10 44 31)"/><path d="M13 26h9M12 33h10" stroke="#0A55E0" stroke-width="3" transform="rotate(-10 18 31)"/><path d="M38 26h10M38 33h8" stroke="#EE6400" stroke-width="3" transform="rotate(10 44 31)"/><path d="M27 54h10l-3-3M37 54l-3 3" stroke="#fff" stroke-width="3" fill="none"/>',
+  cubes:'<rect x="6" y="30" width="18" height="18" rx="3" fill="#fff" opacity=".6"/><rect x="24" y="30" width="18" height="18" rx="3" fill="rgba(0,0,0,.45)" stroke="#fff" stroke-width="2"/><rect x="42" y="30" width="16" height="18" rx="3" fill="#fff"/><circle cx="50" cy="39" r="3.5" fill="rgba(0,0,0,.3)"/><circle cx="12" cy="52" r="4" fill="#fff"/><circle cx="52" cy="52" r="4" fill="#fff"/><path d="M33 26V12M27 18l6-6 6 6" stroke="#fff" stroke-width="3" fill="none"/><circle cx="33" cy="9" r="0" />',
+  microbit:'<rect x="6" y="14" width="52" height="36" rx="6" fill="#fff"/><circle cx="14" cy="32" r="4" fill="rgba(0,0,0,.3)"/><circle cx="50" cy="32" r="4" fill="rgba(0,0,0,.3)"/><g fill="#E11D48"><rect x="23" y="22" width="4" height="4" rx="1"/><rect x="37" y="22" width="4" height="4" rx="1"/><rect x="22" y="34" width="4" height="4" rx="1"/><rect x="38" y="34" width="4" height="4" rx="1"/><rect x="26" y="38" width="12" height="4" rx="1"/></g><path d="M10 50v6M18 50v6M32 50v6M46 50v6M54 50v6" stroke="#fff" stroke-width="3.5"/>',
+  tablet:'<rect x="10" y="6" width="44" height="34" rx="5" fill="#fff"/><rect x="15" y="11" width="34" height="24" rx="2" fill="rgba(0,0,0,.25)"/><path d="M22 28l6-8 5 5 4-4 6 7z" fill="#fff"/><rect x="8" y="46" width="14" height="12" rx="2" fill="#fff"/><rect x="25" y="46" width="14" height="12" rx="2" fill="#fff"/><rect x="42" y="46" width="14" height="12" rx="2" fill="#fff"/><path d="M12 52h6M29 52h6l-2-2M46 50l3 3 3-3" stroke="rgba(0,0,0,.35)" stroke-width="2.4" fill="none"/>',
+  dash:'<circle cx="32" cy="20" r="13" fill="#fff"/><circle cx="32" cy="20" r="6" fill="rgba(0,0,0,.3)"/><circle cx="32" cy="20" r="2.5" fill="#fff"/><path d="M14 40a18 10 0 0 1 36 0v6H14z" fill="#fff"/><circle cx="16" cy="50" r="7" fill="#fff" stroke="rgba(0,0,0,.3)" stroke-width="3"/><circle cx="48" cy="50" r="7" fill="#fff" stroke="rgba(0,0,0,.3)" stroke-width="3"/>',
+  react:'<path d="M6 54h52" stroke="#fff" stroke-width="4"/><path d="M14 54l8-12 8 12z" fill="#fff"/><path d="M6 32l32 10" stroke="#fff" stroke-width="5"/><circle cx="8" cy="26" r="5" fill="#fff"/><path d="M48 54V12" stroke="#fff" stroke-width="3.5"/><path d="M48 12h12l-4 6 4 6H48z" fill="#fff"/><path d="M38 34l6-6" stroke="#fff" stroke-width="2.6" stroke-dasharray="2 3"/>'
 };
 function icSvg(k){ return '<svg viewBox="0 0 64 64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[k] || IC.bulb) + '</svg>'; }
-const ICON_COLORS = {wind:'#0EA5E9', marble:'#8B5CF6', wreck:'#EF4444', fan:'#14B8A6', magnet:'#DB2777', lego:'#E11D48', chain:'#F59E0B', making:'#EE6400', pvc:'#64748B', d3:'#2563EB', teacher:'#CA8A04', flier:'#0891B2', sew:'#C026D3', bulb:'#EAB308', gear:'#475569', robot:'#0D9488', paint:'#9333EA'};
+const ICON_COLORS = {wind:'#0EA5E9', marble:'#8B5CF6', wreck:'#EF4444', fan:'#14B8A6', magnet:'#DB2777', lego:'#E11D48', chain:'#F59E0B', making:'#EE6400', pvc:'#64748B', d3:'#2563EB', teacher:'#CA8A04', flier:'#0891B2', sew:'#C026D3', bulb:'#EAB308', gear:'#475569', robot:'#0D9488', paint:'#9333EA', cards:'#7C3AED', cubes:'#0F766E', microbit:'#1D4ED8', tablet:'#EA580C', dash:'#0284C7', react:'#65A30D'};
 /* this year's centers (focus questions from the lesson plans and center signs) */
 const CENTERS = [
   {id:'wind',    icon:'wind',    en:'Wind Tube',       zh:'风洞',        q:'Is the air pushing or pulling? Guess first: float, fly out or fall?', qz:'风在推还是在拉？先猜一猜：飘着、飞出去，还是掉下来？',
@@ -1773,7 +1789,20 @@ const CENTERS = [
   {id:'teacher', icon:'teacher', en:'Teacher Table',   zh:'老师活动台',  q:'How does it move? What will you change?', qz:'它是怎么动的？你要改什么？',
              d:"Make a mini-project with a teacher: a paper catapult, a pop-up card or a linkage.", dz:"和老师一起做小项目：纸弹射器、立体卡片或连杆。"},
   {id:'flier',   icon:'flier',   en:'Flier Table',     zh:'飞行物制作台', q:'What will it do? Test it at the wind tube!', qz:'它会怎么飞？拿到风洞去试一试！',
-             d:"Make something that flies: a paper helicopter, a parachute or a glider.", dz:"做一个会飞的东西：纸螺旋桨、降落伞或滑翔机。"}
+             d:"Make something that flies: a paper helicopter, a parachute or a glider.", dz:"做一个会飞的东西：纸螺旋桨、降落伞或滑翔机。"},
+  /* grade 2 coding and robotics (When This Happens, 2.7) */
+  {id:"events", icon:"cards", en:"Event Cards", zh:"事件卡", q:"Flip a When card and a Then card. Act it out!", qz:"翻一张“当”卡和一张“就”卡，演出来！",
+             d:"Flip the top card on the blue When pile and on the orange Then pile, and act them out. Then make your own cards on the blank ones. At most 6.", dz:"翻开蓝色“当”卡和橙色“就”卡最上面的一张，演出来。再在空白卡上做你自己的卡。最多 6 人。"},
+  {id:"cubelets", icon:"cubes", en:"Cubelets", zh:"魔方机器人", q:"What makes it start? What makes it stop?", qz:"是什么让它开始？是什么让它停下？",
+             d:"Snap together the gray Battery, the black Brightness block and the clear Drive block. It drives when it's bright and stops when it's dark. Then try a different clear block. At most 4.", dz:"把灰色电池块、黑色亮度块和透明的驱动块拼在一起。亮的时候它会走，暗的时候它会停。再试一试别的透明块。最多 4 人。"},
+  {id:"microbit", icon:"microbit", en:"micro:bit", zh:"micro:bit", q:"What will happen when you press A now?", qz:"现在按 A 会发生什么？",
+             d:"Draw your A and B pictures on a picture card. Click the lights to match, download, and press A and B to test. Pass the mouse after every download. At most 4.", dz:"在图卡上画好 A 和 B 的图案。点亮灯来配对，下载，再按 A 和 B 试一试。每次下载后把鼠标传给下一个人。最多 4 人。"},
+  {id:"osmo", icon:"tablet", en:"Osmo Coding", zh:"Osmo 编程", q:"What did Awbie do? What did you want?", qz:"Awbie 做了什么？你想让它做什么？",
+             d:"Play Coding Awbie: line up the blocks to get the strawberries. If it doesn't work, change one block and try again. At most 3.", dz:"玩 Coding Awbie：排好积木块去拿草莓。如果不成功，换一块再试一次。最多 3 人。"},
+  {id:"dash", icon:"dash", en:"Dash", zh:"Dash 机器人", q:"What's the when? What's the then?", qz:"“当”是什么？“就”是什么？",
+             d:"Tap Start and put your hand in front of Dash. What does it do? Change the move or the sound, then test again. At most 4.", dz:"点开始，把手放在 Dash 前面。它会做什么？换一个动作或声音，再试一次。最多 4 人。"},
+  {id:"reacting", icon:"react", en:"Reacting Machine", zh:"反应机器", q:"What's the when? What's the then?", qz:"“当”是什么？“就”是什么？",
+             d:"Build a machine with one when and one then, like: pull a string, then a flag goes up. Plan it on a card first. Stuck? Take an idea card. At most 6.", dz:"做一个机器，有一个“当”和一个“就”，比如：拉绳子，旗子就升起来。先在卡上画计划。没主意？拿一张点子卡。最多 6 人。"}
 ];
 /* sets: the centers of one lesson, with that lesson's own question where it differs */
 const CENTER_SETS = [
@@ -1785,7 +1814,8 @@ const CENTER_SETS = [
   {id:'g13', en:'G1 Centers + Teacher Table (1.3)', max:0, list:['lego','chain','marble','making','teacher']},
   {id:'g25', en:'G2 Centers (2.5)', max:0, list:['making',
     ['marble', 'Does it reach the bottom? Does it work every time?', '它能到底部吗？每次都成功吗？'],
-    'pvc','d3']}
+    'pvc','d3']},
+  {id:'g27', en:'G2 When This Happens (coding)', max:0, list:['events','cubelets','microbit','osmo','reacting','dash']}
 ];
 function allCenters(){ return CENTERS.concat((cfg.myCenters||[]).map(c => Object.assign({mine:true}, c))); }
 function centerById(id){ return allCenters().find(c => c.id === id); }
